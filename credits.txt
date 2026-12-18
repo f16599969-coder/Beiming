@@ -1,0 +1,215 @@
+倒悬之海 · 北冥行记
+
+本作沿用了《北冥》的独立鲲鸣音轨，相关录音资料见下文。
+# 《北冥》声音制作记录
+
+**母带**  [master.wav](master.wav) 是 24.000 秒的成片立体声混音。[kun.wav](kun.wav) 是 10.500 秒的鲲鸣独立音轨，保留尾音。两者均为 48 kHz、24 位 PCM。
+
+**鲲的声音**  前段高鸣来自座头鲸歌。3 秒后的主长啸由同一片鲸歌的两种降速版本交叠，保留原声的滑音、换气和颤动。阿拉斯加的另一段鲸鸣在较远处回应。近处的低鸣和两侧反射增强了体量感。这是一段为神话生物设计的复合声音。
+
+**乐谱**  《金翼》用五声音阶写成。琴弦、铜钵、弓弦、圆号、合唱、鼓膜和气流由脚本逐声部合成。音乐从水下持续音过渡到近景的拨弦，在 18.5 秒展开合奏。没有使用现成曲目。
+
+## 录音与来源
+
+| 片中用途 | 录音、提供者及原始页面 | 标示许可 |
+| --- | --- | --- |
+| 鲲鸣主体、前奏和低鸣 | [Humpbackwhale2.ogg · Spyrogumas](https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg) | CC0 1.0 |
+| 远处座头鲸上行呼声 | [Akhumphi1x.ogg · NOAA PMEL，阿拉斯加，1999 年冬](https://commons.wikimedia.org/wiki/File:Akhumphi1x.ogg) | 公有领域，PD-USGov-NOAA |
+| 鲲鸣短促应答 | [Humpback Whale · National Park Service，阿拉斯加冰川湾](https://www.nps.gov/subjects/sound/sounds-humpback-whale.htm) | NPS Sound Gallery 公有领域 |
+| 海水翻腾与振翅的低频层 | [Thunder · NPS Natural Sounds and Night Skies Division](https://www.nps.gov/subjects/sound/sounds-thunder.htm) | NPS Sound Gallery 公有领域 |
+| 赤尾鵟长啸 | [R30-34-Red Tailed Hawk.wav · craigsmith](https://freesound.org/people/craigsmith/sounds/479610/) | CC0 1.0 |
+| 破水浪涌 | [Watersplash · Sheyvan](https://freesound.org/people/Sheyvan/sounds/469608/) | CC0 1.0 |
+| 气泡与水花 | [5 meters dive.wav · bruno.auzet](https://freesound.org/people/bruno.auzet/sounds/529794/) | CC0 1.0 |
+| 羽片摩擦及下压的拟音 | [wing flaps layered.wav · martian](https://freesound.org/people/martian/sounds/19295/) | CC0 1.0 |
+
+[CC0 1.0 声明](https://creativecommons.org/publicdomain/zero/1.0/) · [NPS 声音库与授权说明](https://www.nps.gov/subjects/sound/gallery.htm) · [冰川湾水听录音项目](https://www.nps.gov/glba/learn/nature/soundclips.htm)
+
+Freesound 取自其高质量 MP3 试听文件，录音均经过截取、变速、滤波与空间处理。声音库的其他备选文件未加入混音。脚本实际使用的 8 个文件与校验值列于 [field-sources.csv](field-sources.csv)。
+
+## 合成与校验
+
+在安装 procedural-audio 的 Windows 环境下，可在本目录中运行下列命令。运行会重新生成同名 WAV。
+
+~~~powershell
+$soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
+& $soundPython -X utf8 .\master.py
+~~~
+
+[master.py](master.py) 内以秒标明视听同步点。用 --kun 可只生成鲲鸣。脚本依赖 procedural-audio 的 audio_kit，以及 NumPy、SciPy、SoundFile、pyloudnorm 和 Matplotlib。
+
+母带共 1,152,000 采样帧，综合响度 −15.2 LUFS，四倍过采样测得峰值约 −1.42 dBTP。已分段试听成片音频，并在 258–6700 Hz 单声道模拟下复听鲲鸣。3–7.7 秒内，混音前鲸鸣分轨在 250–5000 Hz 频段的均方根电平比其余声部之和高约 11.8 dB。该模拟没有使用真机扬声器。
+
+
+# 角色模型与贴图来源
+
+游戏主体、服装裁片、金属饰件、衣纹、动态发束、骨架和战斗动作由本工程生成，以下外部资产经过裁切、变形、重新分配纹理坐标和压缩。成品已经嵌入离线游戏。
+
+## 头部、眼睛、眉睫与发型
+
+- [MakeHuman 建模资产许可](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md) 与 [MakeHuman 系统资产清单](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) 标明下列美术资产适用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+- 使用 [hm08 基础网格](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) 和 [macrodetails 形态](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data/targets/macrodetails) 中的 asian-male-young.target、caucasian-male-young.target。原资产署名 Manuel Bastioni、Data Collection AB、Joel Palmius、Jonas Hauquier。仅保留头颈部分，在游戏中适配旅人的头冠和骨架。
+- [系统资产包](https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip) 中使用 young_asian_male 的头部贴图区域、low-poly 眼球、brown 眼睛贴图、eyebrow005、eyelashes01 和 ponytail01 的发根部分。
+- 上述头部网格和贴图分别合并为 features.bin 与 portrait.webp。顶点坐标、局部贴图坐标和索引采用 16 位量化。游戏代码在运行时追加头冠、鬓发、披帛等，眼睑、眼神和发束均受动作驱动。
+
+## 衣料
+
+- [Poly Haven 的 Crepe Satin](https://polyhaven.com/a/crepe_satin)，摄影 colormass，处理 Rico Cilliers。[Poly Haven 资产许可](https://polyhaven.com/license) 为 CC0 1.0。
+- 从 1K OpenGL 法线、漫反射和粗糙度数据提取织物起伏与表面明暗，压缩重排至 crepe.webp。仅使用官网下载的纹理数据文件。
+
+所有贴图在游戏内本地取用，游玩无需联网请求这些来源。
+
+# 龙吟破岳 · 模型与声音
+
+- [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
+- [Ancient Chinese Warrior](https://mint.gg/free-3d-models/ancient-chinese-warrior)，由 Mint 发布为 CC0 1.0。原始模型 general.glb 有 19,664 个三角面，游戏取用头盔与盔缨并重新适配头骨和发束。
+- [Dragon Roar.wav](https://freesound.org/people/icyjim/sounds/435207/)，icyjim，Freesound，CC0 1.0。使用音效页面的高品质 MP3 版本作为 roar.mp3。游戏通过 Web Audio 调制音高、音量包络和声源位置，混入原创合成声。
+- 上述两套网格在 src/regalia.js 中裁切、细分并与原有角色结合。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+
+
+# 旅人与剑修动捕
+
+动作源自 [Open Motion Project by ACCAD/The Ohio State University](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)，采用 [Creative Commons Attribution 3.0 Unported（CC BY 3.0）](https://creativecommons.org/licenses/by/3.0/) 许可。下述动作数据已经裁切、重定向并混合，原始作者未参与本游戏制作。
+
+| 原始档案 | 取用片段（30 fps，首帧为 0） | 用途 |
+|---|---|---|
+| [Male 1](https://accad.osu.edu/sites/accad.osu.edu/files/Male1_bvh.zip) | Male1_B3_Walk.bvh，约 31 至 132 帧，取三次右脚着地周期 | 步行 |
+| Male 1 | Male1_C03_Run.bvh，第 8.4 至 27.7 帧插值 | 奔跑 |
+| [Male 2](https://accad.osu.edu/sites/accad.osu.edu/files/Male2_bvh.zip) | Male2_E2_JabRight.bvh，第 18 至 43 帧 | 快速出手和回收 |
+| Male 2 | Male2_E4_CrossRight.bvh，第 11 至 44 帧 | 近战一式转髋、转肩和重心前移 |
+| Male 2 | Male2_E20_DodgeRight.bvh，第 14 至 54 帧 | 闪避压肩与回正，向左时镜像 |
+| Male 2 | Male2_E17_BlockMiddleHigh.bvh，第 9 至 28 帧 | 格挡抬臂与重心后移 |
+
+游戏内嵌 `takes.json`。移动周期保留演员骨盆、脊柱、头颈、肩臂、手腕、足踝的运动，去除水平根位移，并按游戏地面、靴底和腿长重新解算落足。战斗截取第二位演员的徒手武术动作，叠加在原有剑招和施法动画上，使发力、命中和收招跟随技能时间。御剑、游泳、手指结印、披帛及发束仍由游戏实时驱动。
+
+## 重新生成动作
+
+安装项目依赖后，从上表官网下载两份 ZIP，将六个 BVH 文件解压至同一目录。在项目根目录执行以下命令，参数为 BVH 所在目录。
+
+```powershell
+node assets/motion/retarget.mjs "D:\Motion\ACCAD"
+```
+
+转换脚本使用 Three.js 的 BVHLoader 求出世界关节位置，校正前向、标定骨长并重采样。改编后的距离与角度用万分之一米和万分之一弧度量化。游戏运行和离线版均无须下载源 ZIP。
+
+下载时记录的 SHA-256 校验值如下。
+
+- Male1_bvh.zip · `1CD26AEAC2EE7F20E3C0FE5082E633201BB136A714AE8F684A4F34C4421F4627`
+- Male2_bvh.zip · `F30DC56F8557D4B9F1BD6B8B0C4218C076471DE0A9C1A20F3BC4A8B776CC14B1`
+
+
+Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2018 The MaShanZheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
