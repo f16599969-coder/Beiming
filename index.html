@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="theme-color" content="#09242d">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>倒悬之海 · 御剑入天海</title><meta property="og:title" content="倒悬之海 · 御剑入天海"><meta property="og:image" content="https://f16599969-coder.github.io/Beiming/cover.jpg"><meta name="description" content="在天海之下，穿过沉舟古街，乘舟入云，敲钟唤鲲。支持键鼠、触屏和双视角。">
+<title>倒悬之海 · 天外星阙</title><meta property="og:title" content="倒悬之海 · 天外星阙"><meta property="og:image" content="https://f16599969-coder.github.io/Beiming/cover.jpg?v=879d3214ff"><meta property="og:description" content="穿过倒悬的海，循云阶登上星阙。在手机上御剑探索。"><meta name="description" content="在天海之下，穿过沉舟古街，乘舟入云，敲钟唤鲲。支持键鼠、触屏和双视角。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23a3311d'/><text font-size='46' fill='white' x='9' y='48'>海</text></svg>">
 <style>
 
@@ -197,6 +197,7 @@ body.armed #flightLabel{bottom:17%}
 #sheet .port svg{width:1.16em;height:1.16em;stroke-width:1.32;color:#fbd692}
 #sheet .port small{display:block;font:13px/1.26 'Songti SC',SimSun,serif;letter-spacing:.12em;margin-top:3px;text-align:center;color:#d7cea8}
 #sheet .port[data-port="deep"],#sheet .port[data-port="palace"]{background:linear-gradient(114deg,#12424d,#0c5564);border-color:#66d9d1}
+#sheet .port[data-port="stars"],#sheet .port[data-port="mirror"]{background:linear-gradient(112deg,#38284d,#784b66);border-color:#ffd18c;color:#ffefbb}
 #sheet .port[data-port="duel"],#sheet .port[data-port="trial"]{background:linear-gradient(114deg,#632116,#822c14);border-color:#f4a35e;color:#ffe7bb}
 #sheet .port.here{box-shadow:0 0 23px #ff9d36b0,inset 0 0 0 2px #ffdf93aa}
 #sheet .port:hover,#sheet .port:focus-visible,#sheet .port.here{background:linear-gradient(110deg,#d9ad70,#ffeac2);color:#15222a;border-color:#ffe4ac}
@@ -253,8 +254,8 @@ body.armed #flightLabel{bottom:17%}
 @media(max-width:384px) and (orientation:portrait){
  #sheet .port{min-width:0;width:25vw;max-width:80px;padding:6px 2px;letter-spacing:0;font-size:16px}
  #sheet .port small{letter-spacing:0;font-size:11px}
- #sheet .port:is([data-port="sea"],[data-port="dock"],[data-port="whale"],[data-port="trial"]){left:16%!important}
- #sheet .port:is([data-port="deep"],[data-port="bell"],[data-port="cloud"],[data-port="duel"]){left:84%!important}
+ #sheet .port:is([data-port="mirror"],[data-port="sea"],[data-port="dock"],[data-port="whale"],[data-port="trial"]){left:16%!important}
+ #sheet .port:is([data-port="stars"],[data-port="deep"],[data-port="bell"],[data-port="cloud"],[data-port="duel"]){left:84%!important}
 }
 
 #fullscreen{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:25px;width:auto;padding:0 14px;background:#06232bb3;color:#ffebc5}
@@ -348,6 +349,7 @@ body.armed #flightLabel{bottom:17%}
  #hud #trialHud.touch #mastery{gap:6px;right:3vw}
  #hud #trialHud.touch #mastery button{width:39px;height:39px}
 }
+#edgeLook{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;white-space:nowrap;color:#ffedc5;font:13px/2.2 system-ui;letter-spacing:.07em;pointer-events:none;text-shadow:0 1px 2px #080e12;background:linear-gradient(90deg,transparent,#091a23ab 13% 87%,transparent);padding:0 38px}
 #captureMouse{width:19px;height:19px;margin:0;accent-color:#d9b26f}
 @media(orientation:portrait) and (max-height:715px){
  #hud #tip{left:48%;top:19%;max-width:56vw;padding:5px 8px;white-space:normal;text-align:center;letter-spacing:.055em;font-size:13px}
@@ -380,7 +382,7 @@ body.armed #flightLabel{bottom:17%}
 <div class="layer" id="hud" hidden>
  <button id="location" aria-label="打开地图" title="地图 · M"><svg id="dial" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="#ffdf9e" stroke-width=".9"/><path d="M24 2v4m0 36v4M2 24h4m36 0h4" stroke="#ffdf9e"/><path d="M24 8l5 16H19z" fill="#de5332" stroke="#fac697"/><path d="M24 40l5-16H19z" fill="#fff0ce" stroke="none"/></svg><span id="district">沉舟古街</span><small>地图</small></button><div id="reticle"></div><div id="gear" hidden>疾速</div>
  <div id="flightLabel" hidden></div><div id="keys"><span><kbd>W A S D</kbd>移动</span><span><kbd>F</kbd>御剑</span><span><kbd>Shift</kbd>切换疾速</span><span><kbd>空格</kbd>跳跃 / 上升</span><span><kbd>V</kbd>切换视角</span><span><kbd>P</kbd>拍照</span><span><kbd>M</kbd>地图</span></div>
- <div id="tip"></div><button id="event" hidden></button>
+ <div id="edgeLook" hidden>鼠标到达窗口边缘　滚轮继续转向　Alt 释放光标</div><div id="tip"></div><button id="event" hidden></button>
  <div id="trialHud" hidden><div id="pursuit" hidden></div><div id="wounds"></div><div id="foes"></div><svg id="ambush" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/></svg><div id="confirm"></div><div id="fracture" hidden><span></span><i></i></div>
  <div id="spirit"><div><span id="phase">剑心</span><span id="vital"></span></div><span class="line"><i id="hp"></i></span></div>
  <div id="flow" hidden></div><div id="focus" hidden><svg viewBox="0 0 48 48"><path d="M6 18l-3 6 3 6 M42 18l3 6-3 6 M18 6l6-3 6 3M18 42l6 3 6-3"/><circle cx="24" cy="24" r="16" stroke-dasharray="8 17.13" transform="rotate(30 24 24)"/></svg></div>
@@ -417,13 +419,13 @@ body.armed #flightLabel{bottom:17%}
 <label>视角灵敏度<input id="sens" type="range" min="25" max="200" value="95"></label>
 <div id="help"></div><button id="wide">全屏　L</button> <button id="retry" hidden style="border:1px solid #e4b87f80;color:#ffdeae;padding:7px 16px">重启问剑试炼</button><div class="row"><button id="home">回城</button><button id="mapBtn">地图</button><button id="snap">拍照模式</button><button id="hide">隐界面</button></div>
 <button id="resume" class="primary">继续探索</button>
-<details class="credits"><summary>龙吟破岳　·　素材鸣谢</summary>
-<div>动作来自 <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data" target="_blank" rel="noopener">Open Motion Project by ACCAD / The Ohio State University</a>，按 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 许可裁切、重定向并与原创剑招混合。<br>剑客服饰与武将盔取自 Mint，头部与织物取自 MakeHuman、Poly Haven。龙吟由 icyjim 的 Dragon Roar 音效调音制作。以上采用 CC0 许可。</div></details></section></div>
+<details class="credits"><summary>天外星阙　·　素材鸣谢</summary>
+<div>动作来自 <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data" target="_blank" rel="noopener">Open Motion Project by ACCAD / The Ohio State University</a>，按 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 许可裁切、重定向并与原创剑招混合。<br><a href="https://mint.gg/free-3d-models/chinese-emperor" target="_blank" rel="noopener">主角衣袍</a>、<a href="https://mint.gg/free-3d-models/east-asian-man-head" target="_blank" rel="noopener">面容</a>与其他剑修衣冠来自 Mint。另用 MakeHuman 角色素材、<a href="https://polyhaven.com/en/license" target="_blank" rel="noopener">Poly Haven</a> 织物与建筑岩石贴图、icyjim 的 Dragon Roar 音效。以上美术与龙吟素材采用 CC0 许可。</div></details></section></div>
 <div id="photo" hidden><button id="portrait">人物特写</button><button id="attire">换装</button><button id="maskStyle">面具</button><button id="save">保存画面</button><button id="return">退出拍照</button></div>
 <button id="comeBack" class="round" hidden aria-label="恢复界面">显</button>
 <div id="curtain" class="layer"><span id="status">正在渡海</span></div>
 <style>
-#wx{position:fixed;inset:0;z-index:1000;display:grid;align-items:end;background:#0c2630 url('data:image/jpeg;base64,/9j/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAA3AFQDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAMEAgEF/8QALBAAAgIBAwMDAwMFAAAAAAAAAQIAAxEEEiEiMUETUWEycaGBkcEFM1Jysf/EABgBAQEBAQEAAAAAAAAAAAAAAAIBAwAE/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERAhIxIf/aAAwDAQACEQMRAD8A6teR3zNio+87hd+0foZ0J7Gd6TywaH8YMDU/bbGcDH3EZzkYHeWdJeUj1kA9JiihxwJbfUwUk/g9oi1lqIBzljxHOwvJCVZPIMatYBJB/ERe1qNWQ5ywJ7cYzF3WsVHV3i1lYrVQcktwZraB8iJqsVqyz4GDiaewBdyngS6NjTBM/TCZrt3Jk94TkyHtUEY5bAEZWoByDxJrLUagsSc48RNepZVUISMHnImN5eqWvRNa7+5xkeY7prtUHIYcgHzPLbV2IuGPUfjsI2rVpqAFclHrOVwe/wBoOvw+f1dqG2JuXkk8jb3ElZvWyLFI47eRI9ZdYt61tYSynp58GM02qU/3Sh9seYpzPrHu34L/AOmWMQ6WsRnADZyJAdPqA20qw/2M9yzUIla8bSudq/zPO191i3naeBwI+bdwctmlVLaq7WryPJBjvTJAGOB8xCaxgACORySfMsov07Vkmza2OQ3iaBlLChRjEI1qufqH7wnaOPM9Tgj+ZtGNKCwjhvpBHeTrkYdsbc9veMa5FySMseQPaZWvTGq+vcQR0jnM1SoLB3YoByMmTtqlKbTuGTyAZW7Vrl3RyVbK89xDbSyKKk9YMQi/D5nK6jp1Kr6XBG3I5hTY+cVVA1gZJzKtfaXFZqqYduonOPaQL0nOsRk9NmxbnGdveQ6ly1h3E7j+0e5socAr6nOSSOw+8m1JxWjbSCxOPiL1+l9hYBDAHvjI+ZpLMfJHxFerlQpGCJktznMehOVB1DE89X3hEC3jlc/pCdqMNaxIzjtwJ1g4XLY+MCEIGuF7s8j8yrT6lRiu7PTjLDz8GEJ1juVyW3rUiha2Vz9f+I/7FrY1yl0AJVtuz+YQmUp+YzqLylhW6wsUOawowcfPiR+u9hO7GwcBR2EIRyTBv3C1bk8QBySPJ5xCEQxzq5wxAhCEqP/Z') center/cover no-repeat;color:#fff4da;text-align:center}
+#wx{position:fixed;inset:0;z-index:1000;display:grid;align-items:end;background:#0c2630 url('data:image/jpeg;base64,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') center/cover no-repeat;color:#fff4da;text-align:center}
 #wxcover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% center;pointer-events:none}
 #wx:after{content:'';position:absolute;inset:0;background:linear-gradient(#03132042,transparent 24%,#07161e10 38%,#041923e8 79%,#03151dfa);pointer-events:none}
 #wx .portal{position:relative;z-index:2;margin:0 auto;width:min(440px,95%);padding:12px 14px max(5vh,env(safe-area-inset-bottom));box-sizing:border-box}
@@ -444,21 +446,23 @@ body.armed #flightLabel{bottom:17%}
 @media(orientation:landscape) and (max-height:560px){#wx .portal{margin:0 0 0 5%;align-self:center;width:44%;padding-bottom:12px}#wx .mark{font-size:clamp(32px,6.5vw,54px)}#wx:after{background:linear-gradient(90deg,#011722ed,#01172291 43%,transparent 80%)}#wxcover{object-position:70% 40%}#wx .note{font-size:13px;margin:6px 0 12px}#wxplay{height:43px}}
 </style>
 <section id="wx" aria-label="倒悬之海">
-<img id="wxcover" src="cover.jpg" alt="">
-<div class="portal"><div class="chapter">龙吟破岳</div><div class="mark">倒悬之海</div>
-<div id="wxinfo" class="note" role="status">御剑穿过古城，潜入天空中的海。</div>
+<img id="wxcover" src="cover.jpg?v=879d3214ff" alt="">
+<div class="portal"><div class="chapter">天外星阙</div><div class="mark">倒悬之海</div>
+<div id="wxinfo" class="note" role="status">御剑穿过倒悬的海，去星阙看一场流星雨。</div>
 <button id="wxplay">进入古城</button><div id="wxbar" hidden><i></i></div>
 <div class="links"><button id="wxview">实机画面</button><button id="wxtip">打开帮助</button></div></div>
 <div id="wxscreens" hidden><header><button id="wxback">返回试玩</button></header></div>
 </section>
 <script>
 (function(){
- var files=[{"file":"portrait-a775e63d.webp","bytes":221512,"mime":"image/webp"},{"file":"silk-2368cb94.webp","bytes":732,"mime":"image/webp"},{"file":"head-81e3c6f1.bin","bytes":143260,"mime":"application/octet-stream"},{"file":"swordsman-b232f7d8.glb","bytes":803148,"mime":"application/octet-stream"},{"file":"plume-b6b50219.glb","bytes":281744,"mime":"application/octet-stream"},{"file":"voice-8a241717.mp3","bytes":131075,"mime":"audio/mpeg"},{"file":"ocean-0ac3c354.mp3","bytes":211244,"mime":"audio/mpeg"},{"file":"engine-b17de8f0.js","bytes":1290936,"mime":"text/javascript"}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":343634,"v":"cb6225245115","parts":[[0,25334,"image/webp"],[1,21450,"image/webp"],[2,55900,"image/webp"],[3,30088,"image/webp"],[4,37472,"image/webp"],[5,22338,"image/webp"],[11,2898,"image/webp"],[13,45366,"image/webp"],[14,20898,"image/webp"],[15,31250,"image/webp"],[16,6112,"image/webp"],[18,42732,"image/webp"],[19,1796,"image/webp"]]},{"file":"regent.bin","bytes":671426,"v":"f1748a7cbeff","parts":[[10,348304,"application/octet-stream"],[20,323122,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","parts":[[6,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","parts":[[7,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":89692,"v":"a8c1083c4dc9","parts":[[8,89692,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","parts":[[9,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":373374,"v":"df0dfabb43f8","parts":[[12,373374,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","parts":[[17,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1344324,"v":"88c78a8cf32a","parts":[[21,1344324,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
+ var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
+ if(desktop)play.textContent='载入游戏'
  window.__sea=[]
  files.forEach(function(x){sum+=x.bytes})
- $('wxview').onclick=function(){if(!screen.querySelector('img'))[2,1,0,3].forEach(function(n){var i=new Image();i.src='screen'+n+'.jpg';i.alt='游戏实机截图';screen.appendChild(i)});screen.hidden=false}
- $('wxback').onclick=function(){screen.hidden=true;if(scene&&started)go()}
+ $('wxview').onclick=function(){if(!screen.querySelector('img'))[2,1,0,3].forEach(function(n){var i=new Image();i.src='screen'+n+'.jpg?v=879d3214ff';i.alt='游戏实机截图';screen.appendChild(i)});screen.hidden=false}
+ $('wxback').onclick=function(){screen.hidden=true;if(scene&&started&&!desktop)go()}
  $('wxtip').onclick=function(){info.textContent='苹果微信加载失败时，点右上角「···」，选择在浏览器打开，或复制链接到 Safari。'}
  function go(){
    if(!screen.hidden||broken||!scene)return
@@ -475,19 +479,28 @@ body.armed #flightLabel{bottom:17%}
    bar.firstChild.style.width=p+'%'
    play.textContent='载入 '+p+'%'
  }
- function fetchFile(f,i){
+ function fetchFile(f,i,retry){
    return new Promise(function(resolve,reject){
      var req=new XMLHttpRequest()
-     req.open('GET',f.file);req.responseType='arraybuffer';req.timeout=75000
-     var prev=0
+     req.open('GET',f.file+'?v='+f.v+(retry?'&retry=1':''));req.responseType='arraybuffer';req.timeout=36000
+     var prev=0,failed=false
+     function fail(){if(!failed){failed=true;ready-=prev;reject(new Error(f.file))}}
      req.onprogress=function(e){var now=Math.min(e.loaded,f.bytes);ready+=now-prev;prev=now;show()}
-     req.onabort=req.onerror=req.ontimeout=function(){reject(new Error(f.file))}
+     req.onabort=req.onerror=req.ontimeout=fail
      req.onload=function(){
-       if(req.status!==200||!req.response||req.response.byteLength!==f.bytes)return reject(new Error(f.file))
+       if(req.status!==200||!req.response||req.response.byteLength!==f.bytes)return fail()
        ready+=f.bytes-prev;show()
-       var reader=new FileReader()
-       reader.onload=function(){window.__sea[i]=reader.result;resolve()}
-       reader.onerror=reject;var blob=new Blob([req.response],{type:f.mime});if(f.mime==="text/javascript")reader.readAsText(blob);else reader.readAsDataURL(blob)
+       var offset=0,reads=f.parts.map(function(part){
+         var body=new Blob([new Uint8Array(req.response,offset,part[1])],{type:part[2]})
+         offset+=part[1]
+         return new Promise(function(done,bad){
+           var reader=new FileReader()
+           reader.onload=function(){window.__sea[part[0]]=reader.result;done()}
+           reader.onerror=bad
+           if(part[2]==='text/javascript'){reader.readAsText(body)}else{reader.readAsDataURL(body)}
+         })
+       })
+       Promise.all(reads).then(resolve,fail)
      };req.send()
    })
  }
@@ -496,12 +509,12 @@ body.armed #flightLabel{bottom:17%}
    var deadline=Date.now()+45000
    var check=setInterval(function(){
       if(broken){clearInterval(check);return}
-      if($('curtain').hidden){clearInterval(check);scene=true;bar.hidden=true;window.__sea=null;play.textContent='进入古城';info.textContent='左手移动，右手环顾。';play.disabled=false;if(started)go();return}
+      if($('curtain').hidden){clearInterval(check);scene=true;bar.hidden=true;window.__sea=null;play.textContent='进入古城';info.textContent=desktop?'点击入城后，移动鼠标即可转向。':'左手移动，右手环顾。';play.disabled=false;if(started&&!desktop)go();return}
       if(Date.now()>deadline||$('status').textContent.indexOf('未能')>=0){clearInterval(check);back('游戏未能启动。请在 Safari 中打开，或先看实机画面。')}
    },150)
    setTimeout(function(){
      var script=document.createElement('script');script.onerror=function(){back('游戏程序加载失败，请在 Safari 中重试。')}
-     script.textContent=window.__sea[files.length-1]
+     script.textContent=window.__sea[files[files.length-1].parts[0][0]]
      try{document.body.appendChild(script)}catch(e){back('请复制链接到 Safari 打开。')}
    },85)
  }
@@ -510,7 +523,7 @@ body.armed #flightLabel{bottom:17%}
    info.textContent='正在载入山海 · 约 '+(sum/1000000).toFixed(1)+' MB';show()
    var next=0
    try{
-     var worker=async function(){while(next<files.length&&!broken){var i=next++;try{await fetchFile(files[i],i)}catch(e){await fetchFile(files[i],i)}}}
+     var worker=async function(){while(next<files.length&&!broken){var i=next++;try{await fetchFile(files[i],i)}catch(e){await fetchFile(files[i],i,true)}}}
      await Promise.all([worker(),worker(),worker()]);if(!broken)initialize()
    }catch(e){back('网络连接中断，请重试。也可点右上角「···」在 Safari 打开。')}
  }

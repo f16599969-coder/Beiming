@@ -42,7 +42,7 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 
 # 角色模型与贴图来源
 
-游戏主体、服装裁片、金属饰件、衣纹、动态发束、骨架和战斗动作由本工程生成，以下外部资产经过裁切、变形、重新分配纹理坐标和压缩。成品已经嵌入离线游戏。
+本页记录其他剑修使用的头部、发根和共用的织物来源。当前主角的头部与袍服出处见 assets/immortal/SOURCES.md，动捕出处见 assets/motion/SOURCES.md。饰件、衣纹、动态发束和动作混合由本工程完成，以下外部资产经过裁切、变形、重新分配纹理坐标和压缩。成品已经嵌入离线游戏。
 
 ## 头部、眼睛、眉睫与发型
 
@@ -58,12 +58,35 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 
 所有贴图在游戏内本地取用，游玩无需联网请求这些来源。
 
-# 龙吟破岳 · 模型与声音
+# 天外星阙 · 人物与声音
 
-- [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
+- 主角的袍服使用 Mint 的 [Chinese Emperor](https://mint.gg/free-3d-models/chinese-emperor)，原始 regent.glb 为 19,196 个三角面，包含材质。保留交领袍、衣袖与腰带，裁掉被覆盖的原头部和垂珠，按旅人的比例重设骨骼权重，衣摆与袖口随风、动作和水流形变。
+- 主角的面部取自 Mint 的 [East Asian Man Head](https://mint.gg/free-3d-models/east-asian-man-head)，原始 youth.glb 为 19,348 个三角面。适配了头骨、下颌、眉眼、额纹与眨眼，保留本作的发冠与动态发束。两件模型都按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可发布，下载时为静态网格。骨架、蒙皮和动作混合由项目完成。
+
+## 其他剑修与龙吟
+
+- [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。用于部分对手。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
 - [Ancient Chinese Warrior](https://mint.gg/free-3d-models/ancient-chinese-warrior)，由 Mint 发布为 CC0 1.0。原始模型 general.glb 有 19,664 个三角面，游戏取用头盔与盔缨并重新适配头骨和发束。
 - [Dragon Roar.wav](https://freesound.org/people/icyjim/sounds/435207/)，icyjim，Freesound，CC0 1.0。使用音效页面的高品质 MP3 版本作为 roar.mp3。游戏通过 Web Audio 调制音高、音量包络和声源位置，混入原创合成声。
-- 上述两套网格在 src/regalia.js 中裁切、细分并与原有角色结合。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+- 四个源模型各保留一份。tools/bundle.cjs 在构建时仅提取所用部分、量化几何、压缩纹理。src/regalia.js 在运行时完成造型和动作绑定。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+
+
+# 天外星阙 · 建筑与岩壁扫描
+
+下列资产来自 [Poly Haven](https://polyhaven.com/en/license)，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可使用。作者名单来自 Poly Haven 的资产目录。
+
+| 本地名称 | 材质 | 作者 | 游戏中的位置 |
+| --- | --- | --- | --- |
+| timber | [Rough Wood](https://polyhaven.com/a/rough_wood) | Rob Tuytel | 门窗、梁柱、栈道 |
+| tile | [Grey Roof 01](https://polyhaven.com/a/grey_roof_01) | Rob Tuytel | 瓦顶、塔檐 |
+| wall | [Worn Mossy Plasterwall](https://polyhaven.com/a/worn_mossy_plasterwall) | Amal Kumar | 斑驳的外墙 |
+| ashlar | [Seaworn Stone Tiles](https://polyhaven.com/a/seaworn_stone_tiles) | Dimitrios Savva | 湿石街、基座、星阙台阶 |
+| granite | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi 摄影，Rico Cilliers 处理 | 山峦表面、岩壁颗粒 |
+| cliff | [Marble Cliff 04](https://polyhaven.com/a/marble_cliff_04) | Amal Kumar | 山脊、海底礁壁、天外浮岛 |
+
+从各素材的官方文件清单下载 1K JPG 的 Diffuse、nor_gl 和 arm 三张贴图，依清单校验 MD5。将颜色与环境遮蔽合成，按场景统一色调。后缀 -nr 的 WebP 以 RG 存切线空间的法线 XY，B 存粗糙度。山体使用三个投影方向，避免陡壁或悬崖底部纹理拉长。
+
+assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图重新处理，在一个工作目录中按 <slug>.json 保存 https://api.polyhaven.com/files/<slug> 的清单，并将三个来源文件分别命名为 <slug>-Diffuse.jpg、<slug>-nor_gl.jpg 和 <slug>-arm.jpg。执行 `node tools/stone.cjs 工作目录`。本项目没有打包 Poly Haven 站点的展示图或网页。
 
 
 # 旅人与剑修动捕
