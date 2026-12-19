@@ -455,7 +455,7 @@ body.armed #flightLabel{bottom:17%}
 </section>
 <script>
 (function(){
- var files=[{"file":"materials.bin","bytes":343634,"v":"cb6225245115","parts":[[0,25334,"image/webp"],[1,21450,"image/webp"],[2,55900,"image/webp"],[3,30088,"image/webp"],[4,37472,"image/webp"],[5,22338,"image/webp"],[11,2898,"image/webp"],[13,45366,"image/webp"],[14,20898,"image/webp"],[15,31250,"image/webp"],[16,6112,"image/webp"],[18,42732,"image/webp"],[19,1796,"image/webp"]]},{"file":"regent.bin","bytes":671426,"v":"f1748a7cbeff","parts":[[10,348304,"application/octet-stream"],[20,323122,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","parts":[[6,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","parts":[[7,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":89692,"v":"a8c1083c4dc9","parts":[[8,89692,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","parts":[[9,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":373374,"v":"df0dfabb43f8","parts":[[12,373374,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","parts":[[17,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1344655,"v":"fff9899a94b8","parts":[[21,1344655,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":343634,"v":"cb6225245115","hash":"cb62252451158b5f1e1009b4c99f99269a3285117886d99743a16eb4279a7b77","parts":[[0,25334,"image/webp"],[1,21450,"image/webp"],[2,55900,"image/webp"],[3,30088,"image/webp"],[4,37472,"image/webp"],[5,22338,"image/webp"],[11,2898,"image/webp"],[13,45366,"image/webp"],[14,20898,"image/webp"],[15,31250,"image/webp"],[16,6112,"image/webp"],[18,42732,"image/webp"],[19,1796,"image/webp"]]},{"file":"regent.bin","bytes":671426,"v":"f1748a7cbeff","hash":"f1748a7cbeffb136814b5afd64095ebeee92858f354c0e8c62dfd77134007f1a","parts":[[10,348304,"application/octet-stream"],[20,323122,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[6,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[7,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":89692,"v":"a8c1083c4dc9","hash":"a8c1083c4dc987cde7575641f74ddcd565bf12433b38e15255fec5133bd88015","parts":[[8,89692,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[9,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":373374,"v":"df0dfabb43f8","hash":"df0dfabb43f80344e31860d36f79e0f89b8808481734f9ac01afc73b62c0b377","parts":[[12,373374,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[17,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1344655,"v":"fff9899a94b8","hash":"fff9899a94b890d36e2b93b090b5af264b0f04669bc10d722d69ae957b6646a6","parts":[[21,1344655,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
  var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
  if(desktop)play.textContent='载入游戏'
@@ -479,29 +479,58 @@ body.armed #flightLabel{bottom:17%}
    bar.firstChild.style.width=p+'%'
    play.textContent='载入 '+p+'%'
  }
+ // Use an inactivity timer instead of a fixed deadline. On a busy network
+ // the phone can still be receiving the same large file after a minute.
+ var completed=Object.create(null),paused=false,attempt=0
  function fetchFile(f,i,retry){
    return new Promise(function(resolve,reject){
-     var req=new XMLHttpRequest()
-     req.open('GET',f.file+'?v='+f.v+(retry?'&retry=1':''));req.responseType='arraybuffer';req.timeout=36000
-     var prev=0,failed=false
-     function fail(){if(!failed){failed=true;ready-=prev;reject(new Error(f.file))}}
-     req.onprogress=function(e){var now=Math.min(e.loaded,f.bytes);ready+=now-prev;prev=now;show()}
-     req.onabort=req.onerror=req.ontimeout=fail
-     req.onload=function(){
-       if(req.status!==200||!req.response||req.response.byteLength!==f.bytes)return fail()
-       ready+=f.bytes-prev;show()
-       var offset=0,reads=f.parts.map(function(part){
-         var body=new Blob([new Uint8Array(req.response,offset,part[1])],{type:part[2]})
-         offset+=part[1]
-         return new Promise(function(done,bad){
-           var reader=new FileReader()
-           reader.onload=function(){window.__sea[part[0]]=reader.result;done()}
-           reader.onerror=bad
-           if(part[2]==='text/javascript'){reader.readAsText(body)}else{reader.readAsDataURL(body)}
+     var req=new XMLHttpRequest(),prev=0,settled=false,timer
+     req.open('GET',f.file+'?v='+f.v+(retry?'&retry='+retry:''));req.responseType='arraybuffer'
+     function failed(){
+       if(settled)return
+       settled=true;clearTimeout(timer);ready-=prev;show();reject(new Error(f.file))
+     }
+     function watch(){
+       clearTimeout(timer)
+       timer=setTimeout(function(){failed();req.abort()},prev?24000:16000)
+     }
+     req.onprogress=function(e){
+       if(settled)return
+       var loaded=e.lengthComputable&&e.total>0?Math.floor(e.loaded/e.total*f.bytes):e.loaded
+       var now=Math.min(loaded,f.bytes-1)
+       if(now>prev){ready+=now-prev;prev=now;show()}
+       watch()
+     }
+     req.onabort=req.onerror=req.ontimeout=failed
+     req.onload=async function(){
+       if(settled)return
+       clearTimeout(timer)
+       if(req.status!==200||!req.response||req.response.byteLength!==f.bytes)return failed()
+       try{
+         if(window.crypto&&window.crypto.subtle&&f.hash){
+           var digest=await window.crypto.subtle.digest('SHA-256',req.response)
+           var actual=Array.from(new Uint8Array(digest),function(v){return ('0'+v.toString(16)).slice(-2)}).join('')
+           if(actual!==f.hash)return failed()
+         }
+         var offset=0,reads=f.parts.map(function(part){
+           var body=new Blob([new Uint8Array(req.response,offset,part[1])],{type:part[2]})
+           offset+=part[1]
+           return new Promise(function(done,bad){
+             var reader=new FileReader()
+             reader.onload=function(){done(reader.result)}
+             reader.onerror=reader.onabort=bad
+             if(part[2]==='text/javascript'){reader.readAsText(body)}else{reader.readAsDataURL(body)}
+           })
          })
-       })
-       Promise.all(reads).then(resolve,fail)
-     };req.send()
+         var values=await Promise.all(reads)
+         if(settled)return
+         settled=true
+         f.parts.forEach(function(part,j){window.__sea[part[0]]=values[j]})
+         completed[i]=true;ready+=f.bytes-prev;show();resolve()
+       }catch(err){failed()}
+     }
+     watch()
+     try{req.send()}catch(e){failed()}
    })
  }
  function initialize(){
@@ -519,14 +548,39 @@ body.armed #flightLabel{bottom:17%}
    },85)
  }
  async function load(){
-   if(busy)return;busy=true;bar.hidden=false;play.disabled=true
-   info.textContent='正在载入山海 · 约 '+(sum/1000000).toFixed(1)+' MB';show()
-   var next=0
-   try{
-     var worker=async function(){while(next<files.length&&!broken){var i=next++;try{await fetchFile(files[i],i)}catch(e){await fetchFile(files[i],i,true)}}}
-     await Promise.all([worker(),worker(),worker()]);if(!broken)initialize()
-   }catch(e){back('网络连接中断，请重试。也可点右上角「···」在 Safari 打开。')}
+   if(busy||broken||scene)return
+   busy=true;paused=false;bar.hidden=false;play.disabled=true
+   var finished=Object.keys(completed).length
+   info.textContent=finished?'已保留 '+finished+' / '+files.length+' 份资源，正在补齐…':'正在载入山海 · 约 '+(sum/1000000).toFixed(1)+' MB'
+   show()
+   var next=0,pass=attempt++
+   async function worker(){
+     while(next<files.length&&!broken){
+       var i=next++
+       if(completed[i])continue
+       if(navigator.onLine===false)break
+       for(var n=0;n<3&&!broken;n++){
+         try{await fetchFile(files[i],i,pass*3+n);break}
+         catch(e){
+           if(navigator.onLine===false)break
+           if(n<2){
+             info.textContent='连接不稳，正在重试这份资源…'
+             await new Promise(function(done){setTimeout(done,n?1250:350)})
+           }
+         }
+       }
+     }
+   }
+   var active=[worker(),worker()]
+   if(!pass)active.push(worker())
+   await Promise.all(active)
+   if(broken)return
+   var count=Object.keys(completed).length
+   if(count===files.length){initialize();return}
+   paused=true;busy=false;play.disabled=false;play.textContent='继续载入'
+   info.textContent='网络中断，已保留 '+count+' / '+files.length+' 份资源。恢复网络后可继续。'
  }
+ window.addEventListener('online',function(){if(paused&&started)load()})
  play.onclick=function(){
    if(broken){location.reload();return}
    if(scene){started=true;go();return}
