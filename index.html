@@ -131,8 +131,24 @@ h1 b:nth-child(4){margin-left:-.132em;font-size:1.14em;transform:translateY(-.01
 .round svg{stroke-width:1.56;width:50%;height:50%}
 .round.off:after{position:absolute;content:'';height:1.6px;width:26px;background:currentColor;transform:rotate(-50deg)}
 .round.active,.round:active{background:#1b6467;border-color:#fdf4bd}
-#fullLabel{position:absolute;clip-path:inset(100%);pointer-events:none}
-#fsError{position:absolute;z-index:60;right:3vw;top:12%;padding:12px 18px;max-width:88%;background:#02252af5;color:#f9e4af;font:14px/1.5 var(--text)}
+.screenToggle :is(kbd,span),.screenToggle:not(.active) path+path,.screenToggle.active path:first-child{display:none}
+#wide kbd{margin:0 0 0 .7em;line-height:1.4}
+@media(pointer:fine) and (min-width:960px){
+ .screenToggle.round{width:auto;padding:0 .75em 0 .95em;gap:.62em;border-radius:99px;white-space:nowrap;font:500 clamp(14px,1.05vw,19px)/1.4 var(--text);letter-spacing:.06em}
+ .screenToggle.round svg{width:1.36em;height:1.36em}
+ .screenToggle :is(kbd,span){display:inline-block}
+ .screenToggle kbd{margin:0;font:500 .91em/1.5 var(--text);min-width:1.6em;color:#ffe4a9}
+}
+@media(pointer:fine) and (max-width:959px){
+ #wxfull.screenToggle{width:auto;padding:0 .8em;gap:.5em;border-radius:40px;font:14px/1.4 var(--text)}
+ #wxfull.screenToggle svg{width:19px;height:19px}
+ #wxfull.screenToggle :is(kbd,span){display:inline-block;margin:0}
+}
+@media(pointer:fine) and (orientation:portrait){
+ #wxfull.screenToggle{display:inline-flex;top:max(calc(3.1vh + 51px),calc(env(safe-area-inset-top) + 51px));right:max(6vw,env(safe-area-inset-right))}
+}
+#fsError{position:fixed;z-index:60;right:var(--right);top:max(12%,calc(var(--top) + 64px));padding:12px 18px;max-width:min(88%,34em);background:#02252af5;color:#f9e4af;border:1px solid #e8b36594;border-radius:5px;font:14px/1.7 var(--text)}
+#fsOpen{white-space:nowrap;text-underline-offset:3px}
 @media(hover:hover){.round:hover,.plain:hover,.row button:hover,#photo button:hover{color:#ffedbc;background-color:#b8914890;border-color:#fad493;box-shadow:0 0 0 2px #f6cc8e45,0 2px 8px #00222b44}}
 
 /* A dark-lacquer field, fine brass borders, and one accent per action. */
@@ -550,9 +566,9 @@ body:not(.inTrial) .trialNote{display:none}
  <button id="summon" aria-label="邀请剑修"><span>邀战</span><kbd>G</kbd></button><div id="artsBar"><button id="shoot" aria-label="飞剑"><b>左键 · J</b><svg viewBox="0 0 48 48"><path d="m13 30 18-23 9-3-3 9-21 20zM8 24l5 6 4 4 6 5M14 32l-8 8-2 4 5-2 8-8m-3-2L39 5M7 20l8-10m10 23 11-12"/></svg><small>飞剑</small></button><button id="array" aria-label="万剑阵"><b>右键 · K</b><svg viewBox="0 0 48 48"><path d="m24 4-3 7 1.5 21h3L27 11zM17 31l7 3 7-3m-7 3v8m-2 0 2 2 2-2"/><path d="m14 28-5-13-5-4 .6 7 8 11m-4 1 5-2 2-5m-2 5 4 8m17-8 5-13 5-4-.6 7-8 11m4 1-5-2-2-5m2 5-4 8"/></svg><span id="cool" hidden></span><small>万剑阵</small></button></div></div>
  <div id="touch" hidden><div id="joy"><div id="stick"></div></div><button id="drop" class="round" aria-label="下降" hidden><svg viewBox="0 0 24 24"><path d="M12 5v15m-7-7 7 7 7-7M5 3h14"/></svg></button><button id="ride" aria-label="御剑飞行" class="round"><svg viewBox="0 0 32 32"><path d="M9 19 23 5 29 3 27 9 13 23ZM5 17l10 10M11 21 4 28m-1-3 4 4M12 20 27 5"/></svg><small>御剑</small></button><button id="jump" class="round" aria-label="跳跃"><svg viewBox="0 0 24 24"><path d="M12 19V4m-7 7 7-7 7 7M5 21h14"/></svg></button></div>
 </div>
-<div id="fsError" hidden>当前窗口限制全屏，请在浏览器打开，电脑也可按 F11。</div>
+<div id="fsError" role="status" hidden><span id="fsReason"></span> <a id="fsOpen" target="_blank" rel="noopener noreferrer" hidden>新标签页打开</a></div>
 <div id="tools">
-<button class="round" id="fullscreen" title="全屏 L"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15" stroke-width="2"/></svg><span id="fullLabel">全屏</span></button>
+<button id="fullscreen" class="round screenToggle" type="button" title="全屏 (L)" aria-label="全屏" aria-keyshortcuts="L"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg><span data-screen-label id="fullLabel">全屏</span><kbd>L</kbd></button>
 <button class="round" id="view" title="切换视角 V" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
 <button class="round" id="sound" title="环境声音" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <button class="round" id="menu" title="暂停与设置 Esc" aria-label="暂停与设置"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16"/></svg></button>
@@ -573,7 +589,7 @@ body:not(.inTrial) .trialNote{display:none}
 <div class="row">
  <button id="mapBtn">北冥舆图</button><button id="home">返回古街</button>
  <button id="snap">拍照模式</button><button id="hide">隐去界面</button>
- <button id="wide">全屏　L</button><button id="retry" hidden>修复山河</button>
+ <button id="wide" aria-keyshortcuts="L"><span data-screen-label>全屏</span><kbd class="keyboard">L</kbd></button><button id="retry" hidden>修复山河</button>
 </div>
 </div>
 <div id="help"><h3>御剑指南</h3><div class="guide">
@@ -581,7 +597,8 @@ body:not(.inTrial) .trialNote{display:none}
  <dt>行走</dt><dd><kbd>WASD</kbd> 移动　<kbd>Shift</kbd> 切换疾速　<kbd>空格</kbd> 跳跃</dd>
  <dt>御剑</dt><dd><kbd>F</kbd> 起飞或收剑　<kbd>空格</kbd> 上升　<kbd>C</kbd> 下降</dd>
  <dt>探索</dt><dd><kbd>E</kbd> 互动　<kbd>M</kbd> 舆图传送　<kbd>V</kbd> 切换视角</dd>
- <dt>镜头</dt><dd><kbd>Alt</kbd> 释放鼠标　<kbd>P</kbd> 拍照　<kbd>H</kbd> 显隐界面</dd>
+ <dt>窗口</dt><dd><kbd>L</kbd> 切换全屏　<kbd>Alt</kbd> 或 <kbd>I</kbd> 释放或收回鼠标</dd>
+ <dt>镜头</dt><dd><kbd>P</kbd> 拍照　<kbd>H</kbd> 显隐界面　<kbd>Esc</kbd> 暂停</dd>
  <dt>斗法</dt><dd><kbd>G</kbd> 邀战　<kbd>X</kbd> 锁敌或解除　<kbd>Tab</kbd> 换目标</dd>
  <dt>攻防</dt><dd><kbd>Q</kbd> 近身斩　<kbd>Z</kbd> 瞬移　按住 <kbd>B</kbd> 格挡</dd>
  <dt>剑式</dt><dd>左键 / <kbd>J</kbd> 飞剑连斩　右键 / <kbd>K</kbd> 万剑阵</dd>
@@ -606,6 +623,70 @@ body:not(.inTrial) .trialNote{display:none}
 <div id="photo" hidden><div class="captureFrame" aria-hidden="true"></div><button id="portrait">人物特写</button><button id="attire">换装</button><button id="maskStyle">面具</button><button id="save">保存画面</button><button id="return">退出拍照</button></div>
 <button id="comeBack" class="round" hidden aria-label="恢复界面">显</button>
 <div id="curtain" class="layer"><div class="hourglass"></div><span id="status">正在渡海</span></div>
+<script>// Loaded before the cover keyboard guard and before the WebGL bundle.
+// Use the current click/key gesture on the document root, even while the
+// network entry page is waiting for assets. Never wait for a loading promise.
+;(function(){
+ const doc=document,root=doc.documentElement,byId=id=>doc.getElementById(id)
+ const active=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement)
+ let pending=false,timeout=0
+ function buttons(){return [byId('wxfull'),byId('fullscreen'),byId('wide')].filter(Boolean)}
+ function sync(){
+   const on=active(),label=on?'退出全屏':'全屏'
+   for(const el of buttons()){
+     const name=el.querySelector('[data-screen-label]')
+     if(name)name.textContent=label
+     el.title=label+' (L)'
+     el.setAttribute('aria-label',label)
+     el.setAttribute('aria-pressed',String(on))
+     el.classList.toggle('active',on)
+   }
+   byId('fsError').hidden=true
+   clearTimeout(timeout)
+ }
+ function explain(){
+   const note=byId('fsError'),link=byId('fsOpen')
+   const desktop=matchMedia('(pointer:fine)').matches
+   byId('fsReason').textContent=desktop?'当前窗口限制了网页全屏，电脑可按 F11 切换浏览器全屏。':'当前窗口不支持网页全屏。请横屏游玩，或在系统浏览器中打开。'
+   link.hidden=window.self===window.top||!/^https?:$/.test(location.protocol)
+   if(!link.hidden)link.href=location.href
+   note.hidden=false
+   clearTimeout(timeout)
+   timeout=setTimeout(()=>{note.hidden=true},8400)
+ }
+ async function toggle(){
+   if(pending)return
+   const exiting=active(),owner=exiting?doc:root
+   const call=exiting?doc.exitFullscreen||doc.webkitExitFullscreen:root.requestFullscreen||root.webkitRequestFullscreen
+   if(!call||!exiting&&(doc.fullscreenEnabled===false||doc.webkitFullscreenEnabled===false&& !root.requestFullscreen)){explain();return}
+   pending=true
+   try{
+     const task=call.call(owner)
+     if(task&&typeof task.then==='function')await task
+     if(active()!==exiting)sync()
+   }catch{explain()}
+   finally{pending=false}
+ }
+ // The cover, guide and map may intercept keys later. Handle L exactly once.
+ doc.addEventListener('keydown',e=>{
+   if(e.code!=='KeyL'&&e.key!=='l'&&e.key!=='L')return
+   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.defaultPrevented||doc.hidden||!doc.hasFocus())return
+   if(e.target.isContentEditable||e.target.matches?.('textarea,input[type="text"],input[type="search"]'))return
+   e.preventDefault()
+   if(!e.repeat)toggle()
+ },true)
+ doc.addEventListener('fullscreenchange',sync)
+ doc.addEventListener('webkitfullscreenchange',sync)
+ doc.addEventListener('fullscreenerror',explain)
+ doc.addEventListener('webkitfullscreenerror',explain)
+ doc.addEventListener('DOMContentLoaded',()=>{
+   for(const el of buttons())el.addEventListener('click',toggle)
+   const cover=byId('wxfull')
+   if(cover&&!root.requestFullscreen&&!root.webkitRequestFullscreen&&matchMedia('(pointer:coarse)').matches)cover.hidden=true
+   sync()
+ },{once:true})
+})()
+</script>
 <section id="codex" class="layer" role="dialog" aria-modal="true" aria-label="行记" hidden>
  <div class="folio paper">
  <header><h2 id="folioHeading">御剑指南</h2><button id="closeBook" class="round close" aria-label="合起行记">×</button></header>
@@ -614,7 +695,8 @@ body:not(.inTrial) .trialNote{display:none}
  <dt>行走</dt><dd><kbd>WASD</kbd> 移动　<kbd>Shift</kbd> 切换疾速　<kbd>空格</kbd> 跳跃</dd>
  <dt>御剑</dt><dd><kbd>F</kbd> 起飞或收剑　<kbd>空格</kbd> 上升　<kbd>C</kbd> 下降</dd>
  <dt>探索</dt><dd><kbd>E</kbd> 互动　<kbd>M</kbd> 舆图传送　<kbd>V</kbd> 切换视角</dd>
- <dt>镜头</dt><dd><kbd>Alt</kbd> 释放鼠标　<kbd>P</kbd> 拍照　<kbd>H</kbd> 显隐界面</dd>
+ <dt>窗口</dt><dd><kbd>L</kbd> 切换全屏　<kbd>Alt</kbd> 或 <kbd>I</kbd> 释放或收回鼠标</dd>
+ <dt>镜头</dt><dd><kbd>P</kbd> 拍照　<kbd>H</kbd> 显隐界面　<kbd>Esc</kbd> 暂停</dd>
  <dt>斗法</dt><dd><kbd>G</kbd> 邀战　<kbd>X</kbd> 锁敌或解除　<kbd>Tab</kbd> 换目标</dd>
  <dt>攻防</dt><dd><kbd>Q</kbd> 近身斩　<kbd>Z</kbd> 瞬移　按住 <kbd>B</kbd> 格挡</dd>
  <dt>剑式</dt><dd>左键 / <kbd>J</kbd> 飞剑连斩　右键 / <kbd>K</kbd> 万剑阵</dd>
@@ -629,7 +711,7 @@ body:not(.inTrial) .trialNote{display:none}
  <dt>神通</dt><dd>长按术法向四周连发。天倾会撕开天隙。菜单中可修复山河。</dd>
  </dl>
 </div>
-<p class="finePrint keyboard">点击游戏画面接管视角，按 Esc 暂停。水中按 F 切换游泳。按 U 换装，按 Y 更换面具。</p><p class="finePrint">微信加载中断时可点「继续载入」。若无法打开，请点右上角菜单，选择在 Safari 中打开。</p></div>
+<p class="finePrint keyboard">鼠标锁定时按 L 也能全屏。点击游戏画面接管视角。水中按 F 切换游泳。按 U 换装，按 Y 更换面具。</p><p class="finePrint">微信加载中断时可点「继续载入」。若无法打开，请点右上角菜单，选择在 Safari 中打开。</p></div>
  <div id="folioStory" hidden>
  <p class="proem">天海裂处，星辰尽坠。</p>
  <h3>天倾</h3><p>施放<span class="keyboard">第六式</span>「天倾」，剑雨将横扫整座秘境。裂隙中有两波邪魔，清除它们后，蚀曜魔君才会现身。</p>
@@ -676,7 +758,7 @@ document.addEventListener('DOMContentLoaded',function(){
  <div class="coverArt"><img id="wxcover" alt="" draggable="false" fetchpriority="high" src="cover.jpg?v=4457c168e5"></div>
  <div class="frame" aria-hidden="true"></div><div class="embers" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="imprint"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 34q18-4 28-24M17 34q11 0 25-17M31 32l7-3Q49 38 58 32M47 34q5 2 9 0M1 37Q14 33 33 37T63 36M19 41q8-1 15 0t13 0M12 29a20 20 0 1 1 40 0"/><path fill="currentColor" stroke="none" d="M25 11l1.2 4.4L31 17l-4.8 1.5L25 23l-1.4-4.5L19 17l4.6-1.6ZM39 2l1 2.4 2 1-2 1-1 2-1-2-2-1 2-1Z"/></svg><span>北冥行记</span></div>
- <button id="wxfull" class="round" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ <button id="wxfull" class="round screenToggle" type="button" title="全屏 (L)" aria-label="全屏" aria-keyshortcuts="L"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg><span data-screen-label>全屏</span><kbd>L</kbd></button>
  <main class="gateway">
   <div class="nameplate">
    <div class="verse"><i></i>北冥有鱼<span></span>其名为鲲<i></i></div>
@@ -703,7 +785,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 <script>
 (function(){
- var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[28,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":618218,"v":"92c7503e9197","hash":"92c7503e9197050bd057e1e9f54eb36edd3662ef90987e7dd720486ec448b622","parts":[[18,321021,"application/octet-stream"],[29,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[16,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[20,337484,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1528808,"v":"332c871c6d8c","hash":"332c871c6d8c0b6bc8138e3405be86c7364c640cd99deec420af09dcb4617831","parts":[[30,1528808,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[28,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":618218,"v":"92c7503e9197","hash":"92c7503e9197050bd057e1e9f54eb36edd3662ef90987e7dd720486ec448b622","parts":[[18,321021,"application/octet-stream"],[29,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[16,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[20,337484,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1528452,"v":"2a2aa90647a1","hash":"2a2aa90647a113b79bbbce453971a8b0d87308b76c29858ad744005e675e0694","parts":[[30,1528452,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
  var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
  if(desktop)play.textContent='载入游戏'
@@ -719,14 +801,6 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  window.__leaveBook=function(){if(scene&&started&&!desktop)go()}
  $('wxback').onclick=function(){screen.hidden=true;$('wxview').focus();window.__leaveBook()}
- var full=$('wxfull'),doc=document.documentElement
- if(!doc.requestFullscreen&&!doc.webkitRequestFullscreen)full.hidden=true
- full.onclick=async function(){
-   try{
-    if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document)
-    else await(doc.requestFullscreen||doc.webkitRequestFullscreen).call(doc)
-   }catch(e){info.textContent='当前浏览器不支持网页全屏，可在电脑按 F11。'}
- }
  function go(){
    if(!$("codex").hidden||!screen.hidden||broken||!scene)return
    portal.hidden=true; $('enter').click()
@@ -807,7 +881,7 @@ document.addEventListener('DOMContentLoaded',function(){
    var deadline=Date.now()+45000
    var check=setInterval(function(){
       if(broken){clearInterval(check);return}
-      if($('curtain').hidden){clearInterval(check);scene=true;bar.hidden=true;window.__sea=null;play.textContent='进入古城';info.textContent=desktop?'移动鼠标转向　·　Esc 暂停':'左手移动，右手环顾。';play.disabled=false;if(started&&!desktop)go();return}
+      if($('curtain').hidden){clearInterval(check);scene=true;bar.hidden=true;window.__sea=null;play.textContent='进入古城';info.textContent=desktop?'L 全屏　·　Alt 释放鼠标　·　Esc 暂停':'左手移动，右手环顾。';play.disabled=false;if(started&&!desktop)go();return}
       if(Date.now()>deadline||$('status').textContent.indexOf('未能')>=0){clearInterval(check);back('游戏未能启动。请在 Safari 中打开，或先看实机画面。')}
    },150)
    setTimeout(function(){
