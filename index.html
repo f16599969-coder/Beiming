@@ -309,10 +309,21 @@ body:not(.inTrial) .trialNote{display:none}
 #reticle.air:before{content:'';position:absolute;inset:-5px;border-radius:100%;border:1px solid #fff4d491;box-shadow:0 0 2px #0315187a}
 #gear{position:absolute;bottom:calc(var(--bt) + 109px);left:var(--left);font:1.58em var(--pen);color:#fbe1a2;letter-spacing:.14em}
 #gear:before{content:'»';font-family:serif;margin-right:6px}
-#tip,#event,#keys,#flightLabel,#edgeLook,#fracture{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
-#tip,#edgeLook{top:14%;padding:.49em 1.58em;max-width:min(78vw,840px);font:clamp(15px,1.16vw,20px)/1.6 var(--text);color:#fff4d6;letter-spacing:.1em;transition:opacity .26s;white-space:normal;background:#041f279e;border-block:1px solid #fee1aa45;border-radius:3px}
+#tip,#event,#keys,#flightLabel,#fracture{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#tip{top:14%;padding:.49em 1.58em;max-width:min(78vw,840px);font:clamp(15px,1.16vw,20px)/1.6 var(--text);color:#fff4d6;letter-spacing:.1em;transition:opacity .26s;white-space:normal;background:#041f279e;border-block:1px solid #fee1aa45;border-radius:3px}
 #tip:empty{display:none}
-#edgeLook{top:25%;font-size:14px;white-space:nowrap;background:#052630b8}
+#retryLook{position:absolute;right:var(--right);top:calc(var(--top) + clamp(39px,3.1vw,58px) + 11px);gap:.54em;font:500 14px/1.45 var(--text);color:#ffebbc;padding:.5em .94em;border-radius:24px;white-space:nowrap;background:#062531df;border:1px solid #f4cd8470}
+#retryLook svg{width:1.32em;height:1.32em}
+#retryLook:hover{background:#11505c}
+#pointerPref #lockState{margin-left:auto;color:#8fdbd4;font-size:13px;letter-spacing:.05em}
+#pointerHint{font:14px/1.65 var(--text);color:#fee1a3;border-top:1px solid #ffe8b82b;padding-top:10px;margin-top:12px;max-width:32em}
+#pointerHint p{margin:0}
+#edgeApp{display:inline-block;text-decoration:underline;text-underline-offset:3px;padding:.35em 0;color:#9be6db}
+#edgeLook{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:flex-start;gap:.4em;font:13px/1.4 var(--text);color:#ffedbb;padding:.65em 2.7em .65em .7em;background:linear-gradient(90deg,#02222de6,#05233399 64%,transparent);pointer-events:none;border-left:2px solid #f7dda0;white-space:nowrap}
+#edgeLook svg{width:1.5em;height:1.5em}
+#edgeLook[data-side=left]{left:0}
+#edgeLook[data-side=right]{right:0;transform:translateY(-50%) scaleX(-1)}
+#edgeLook[data-side=right] span{transform:scaleX(-1)}
 #keys,#flightLabel{display:flex;align-items:center;justify-content:center;gap:.95em;bottom:calc(var(--bt) + var(--slot) + 65px);color:#f0efe0;font:13px/1.5 var(--text);background:linear-gradient(90deg,transparent,#021c24b8 10%,#03232ac9 77%,transparent);white-space:nowrap;padding:8px 4.3em;transition:opacity .5s}
 #flightLabel{gap:0;font-size:14px}#flightLabel kbd,#keys kbd{margin-right:.53em}
 #event{top:68%;box-shadow:0 5px 19px #0315194d,inset 0 0 0 3px #0c3238;border-radius:2px;background:#09242af0;color:#ffdf97;font:600 clamp(16px,1.3vw,21px)/1.4 var(--song);border:1px solid var(--gold);padding:.68em 1.65em;letter-spacing:.1em;max-width:72vw;white-space:normal}
@@ -543,7 +554,8 @@ body:not(.inTrial) .trialNote{display:none}
 <div class="layer" id="hud" hidden>
  <button id="location" aria-label="打开地图" title="地图 · M"><svg id="dial" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="#ffdf9e" stroke-width=".9"/><path d="M24 2v4m0 36v4M2 24h4m36 0h4" stroke="#ffdf9e"/><path d="M24 8l5 16H19z" fill="#de5332" stroke="#fac697"/><path d="M24 40l5-16H19z" fill="#fff0ce" stroke="none"/></svg><span id="district">沉舟古街</span><small>舆图 <b>M</b></small></button><div id="reticle"></div><div id="gear" hidden>疾速</div>
  <div id="flightLabel" hidden></div><div id="keys"><span><kbd>W A S D</kbd>移动</span><span><kbd>F</kbd>御剑</span><span><kbd>Shift</kbd>切换疾速</span><span><kbd>空格</kbd>跳跃 / 上升</span><span><kbd>V</kbd>切换视角</span><span><kbd>P</kbd>拍照</span><span><kbd>M</kbd>地图</span></div>
- <div id="edgeLook" hidden>鼠标到达窗口边缘　滚轮继续转向　Alt 释放光标</div><div id="tip"></div><button id="event" class="interact" hidden></button>
+ <div id="edgeLook" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 4-8 8 8 8m6-16-8 8 8 8"/></svg><span>往回移即停</span></div>
+ <button id="retryLook" type="button" hidden title="点此重新请求鼠标锁定，或按 Esc 查看独立窗口入口"><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 2v7M6 10h12"/></svg>启用无限转向</button><div id="tip"></div><button id="event" class="interact" hidden></button>
  <div id="trialHud" hidden><div id="duelAlerts"><div id="eclipseHud" hidden><div><span id="hostRank"></span><strong id="hostTitle"></strong><span id="hostCount"></span></div><div class="rule"><i id="lordLife"></i></div></div>
  <div id="aegis" hidden><div><span>护山大阵</span><span id="sealCount"></span><span id="wardTime"></span></div><div class="rule"><i id="wardGauge"></i></div></div>
  <div id="verdict" hidden></div></div>
@@ -585,7 +597,8 @@ body:not(.inTrial) .trialNote{display:none}
 <label>画面品质<select id="quality"><option value="auto">自适应</option><option value="ultra">极致</option><option value="medium">均衡</option><option value="low">流畅</option></select></label>
 <label>环境音量<input id="volume" type="range" min="0" max="100" value="68"><output for="volume" id="volText">68</output></label>
 <label>视角灵敏度<input id="sens" type="range" min="25" max="200" value="95"><output for="sens" id="sensText">95</output></label>
-<label id="pointerPref">锁定鼠标转向<input id="captureMouse" type="checkbox" checked></label>
+<label id="pointerPref">鼠标无限转向<span id="lockState"></span><input id="captureMouse" type="checkbox" checked></label>
+<label id="edgePref" hidden>未锁定时贴边续转<input id="edgeTurn" type="checkbox" checked></label>
 <div class="row">
  <button id="mapBtn">北冥舆图</button><button id="home">返回古街</button>
  <button id="snap">拍照模式</button><button id="hide">隐去界面</button>
@@ -614,6 +627,7 @@ body:not(.inTrial) .trialNote{display:none}
  </dl>
 </div>
 
+<div id="pointerHint" hidden><p>这个窗口没能锁定鼠标。点击「继续探索」重试，或在独立浏览器中游玩。</p><a id="edgeApp" hidden>用 Edge 打开网页版<span aria-hidden="true"> ↗</span></a></div>
 <div class="trialNote">击破三名剑傀可唤醒剑尊。打开舆图可离开试炼。</div>
 <button id="readMore">天倾与护山大阵　›</button>
 </div></div>
@@ -711,7 +725,7 @@ body:not(.inTrial) .trialNote{display:none}
  <dt>神通</dt><dd>长按术法向四周连发。天倾会撕开天隙。菜单中可修复山河。</dd>
  </dl>
 </div>
-<p class="finePrint keyboard">鼠标锁定时按 L 也能全屏。点击游戏画面接管视角。水中按 F 切换游泳。按 U 换装，按 Y 更换面具。</p><p class="finePrint">微信加载中断时可点「继续载入」。若无法打开，请点右上角菜单，选择在 Safari 中打开。</p></div>
+<p class="finePrint keyboard">进入古城后，移动鼠标可连续转向，停手即停。按 I 释放鼠标，点画面恢复。窗口限制锁定时，贴近左右边缘可持续转向，往回挪就停。水中按 F 切换游泳。按 U 换装，按 Y 更换面具。</p><p class="finePrint">微信加载中断时可点「继续载入」。若无法打开，请点右上角菜单，选择在 Safari 中打开。</p></div>
  <div id="folioStory" hidden>
  <p class="proem">天海裂处，星辰尽坠。</p>
  <h3>天倾</h3><p>施放<span class="keyboard">第六式</span>「天倾」，剑雨将横扫整座秘境。裂隙中有两波邪魔，清除它们后，蚀曜魔君才会现身。</p>
@@ -785,7 +799,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 <script>
 (function(){
- var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[28,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":618218,"v":"92c7503e9197","hash":"92c7503e9197050bd057e1e9f54eb36edd3662ef90987e7dd720486ec448b622","parts":[[18,321021,"application/octet-stream"],[29,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[16,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[20,337484,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1528452,"v":"2a2aa90647a1","hash":"2a2aa90647a113b79bbbce453971a8b0d87308b76c29858ad744005e675e0694","parts":[[30,1528452,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[28,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":618218,"v":"92c7503e9197","hash":"92c7503e9197050bd057e1e9f54eb36edd3662ef90987e7dd720486ec448b622","parts":[[18,321021,"application/octet-stream"],[29,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[16,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[20,337484,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1530300,"v":"a269f0054264","hash":"a269f00542645a336fe8499af22df644bd0240983733259bf3404dd2b494a793","parts":[[30,1530300,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
  var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
  if(desktop)play.textContent='载入游戏'
