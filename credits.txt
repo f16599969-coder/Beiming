@@ -1,6 +1,12 @@
 倒悬之海 · 北冥行记
 
 本作沿用了《北冥》的独立鲲鸣音轨，相关录音资料见下文。
+# 《倒悬之海》天隙劫临
+
+- 标题画面 assets/title.webp 是为本作生成的静态原创封面插画。实机画卷取自游戏的 WebGL 帧缓冲。游戏场景在浏览器中实时渲染。
+- 地图、罗盘、技能符号及二十八宿阵纹由本项目绘制，阵盘使用扫描金属纹理。字形采用 Ma Shan Zheng 的子集，许可文本随 credits.txt 提供。
+- 下文保留《北冥》原声音频的制作说明与录音署名。本项目打包的是 kun.mp3 独立鲲鸣，原片的混音、母带和制作工程不在本游戏包中。
+
 # 《北冥》声音制作记录
 
 **母带**  [master.wav](master.wav) 是 24.000 秒的成片立体声混音。[kun.wav](kun.wav) 是 10.500 秒的鲲鸣独立音轨，保留尾音。两者均为 48 kHz、24 位 PCM。
@@ -58,7 +64,7 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 
 所有贴图在游戏内本地取用，游玩无需联网请求这些来源。
 
-# 天外星阙 · 人物与声音
+# 天隙劫临 · 人物、邪魔与声音
 
 - 主角的袍服使用 Mint 的 [Chinese Emperor](https://mint.gg/free-3d-models/chinese-emperor)，原始 regent.glb 为 19,196 个三角面，包含材质。保留交领袍、衣袖与腰带，裁掉被覆盖的原头部和垂珠，按旅人的比例重设骨骼权重，衣摆与袖口随风、动作和水流形变。
 - 主角的面部取自 Mint 的 [East Asian Man Head](https://mint.gg/free-3d-models/east-asian-man-head)，原始 youth.glb 为 19,348 个三角面。适配了头骨、下颌、眉眼、额纹与眨眼，保留本作的发冠与动态发束。两件模型都按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可发布，下载时为静态网格。骨架、蒙皮和动作混合由项目完成。
@@ -68,10 +74,16 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 - [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。用于部分对手。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
 - [Ancient Chinese Warrior](https://mint.gg/free-3d-models/ancient-chinese-warrior)，由 Mint 发布为 CC0 1.0。原始模型 general.glb 有 19,664 个三角面，游戏取用头盔与盔缨并重新适配头骨和发束。
 - [Dragon Roar.wav](https://freesound.org/people/icyjim/sounds/435207/)，icyjim，Freesound，CC0 1.0。使用音效页面的高品质 MP3 版本作为 roar.mp3。游戏通过 Web Audio 调制音高、音量包络和声源位置，混入原创合成声。
-- 四个源模型各保留一份。tools/bundle.cjs 在构建时仅提取所用部分、量化几何、压缩纹理。src/regalia.js 在运行时完成造型和动作绑定。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+- 六个源模型各保留一份。tools/bundle.cjs 在构建时仅提取所用部分、量化几何、压缩纹理。src/regalia.js 在运行时完成造型和动作绑定。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+
+## 天隙与蚀曜
+
+- 终战铠甲采用 Mint 的 [Armored Demon Lord](https://mint.gg/free-3d-models/armored-demon-lord)，archon.glb 原始模型 19,278 三角面。依据铠甲纹理和面盔开孔加入灼痕、眼焰、随蓄力发光的胸甲，顶点动画驱动翼、手臂和衣角。烛轮、悬矛和裂隙由实时着色器生成。
+- 两波邪魔共用 Mint 的 [Fantasy Dragon Skull](https://mint.gg/free-3d-models/fantasy-dragon-skull)，wraith.glb 原始模型 18,710 三角面。按阵营变化眼焰、骨色、尾焰和动作，不重复加载网格。
+- 两项源模型均为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，保留原彩色、粗糙度和法线贴图。官方来源和作者可经上方链接核查。战斗音效由 Web Audio 实时合成。
 
 
-# 天外星阙 · 建筑与岩壁扫描
+# 天隙劫临 · 建筑、山石与植被
 
 下列资产来自 [Poly Haven](https://polyhaven.com/en/license)，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可使用。作者名单来自 Poly Haven 的资产目录。
 
@@ -83,10 +95,14 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 | ashlar | [Seaworn Stone Tiles](https://polyhaven.com/a/seaworn_stone_tiles) | Dimitrios Savva | 湿石街、基座、星阙台阶 |
 | granite | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi 摄影，Rico Cilliers 处理 | 山峦表面、岩壁颗粒 |
 | cliff | [Marble Cliff 04](https://polyhaven.com/a/marble_cliff_04) | Amal Kumar | 山脊、海底礁壁、天外浮岛 |
+| basalt | [Dark Rock](https://polyhaven.com/a/dark_rock) | Amal Kumar | 浮岛下部、玄岩和山体断面 |
+| bronze | [Metal Plate 02](https://polyhaven.com/a/metal_plate_02) | Rob Tuytel | 金属阵纹、浑天仪、魔君甲胄表面 |
+| moss | [Mossy Rock](https://polyhaven.com/a/mossy_rock) | Rob Tuytel | 星阙山石的苔藓层 |
+| pine | [Pine Tree 01](https://polyhaven.com/a/pine_tree_01) | Rob Tuytel 摄影，Rico Cilliers 建模 | 从松枝的颜色与透明通道裁取针叶，组成随风摆动的树冠 |
 
-从各素材的官方文件清单下载 1K JPG 的 Diffuse、nor_gl 和 arm 三张贴图，依清单校验 MD5。将颜色与环境遮蔽合成，按场景统一色调。后缀 -nr 的 WebP 以 RG 存切线空间的法线 XY，B 存粗糙度。山体使用三个投影方向，避免陡壁或悬崖底部纹理拉长。
+除松枝外，从各素材的官方文件清单下载 1K JPG 的 Diffuse、nor_gl 和 arm 三张贴图，依清单校验 MD5。将颜色与环境遮蔽合成，按场景统一色调。后缀 -nr 的 WebP 以 RG 存切线空间的法线 XY，B 存粗糙度。山体使用三个投影方向，避免陡壁或悬崖底部纹理拉长。
 
-assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图重新处理，在一个工作目录中按 <slug>.json 保存 https://api.polyhaven.com/files/<slug> 的清单，并将三个来源文件分别命名为 <slug>-Diffuse.jpg、<slug>-nor_gl.jpg 和 <slug>-arm.jpg。执行 `node tools/stone.cjs 工作目录`。本项目没有打包 Poly Haven 站点的展示图或网页。
+assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图重新处理，在一个工作目录中按 <slug>.json 保存 https://api.polyhaven.com/files/<slug> 的清单，并将三个来源文件分别命名为 <slug>-Diffuse.jpg、<slug>-nor_gl.jpg 和 <slug>-arm.jpg。松枝用 pine_tree_01-twig_diff.jpg 和 pine_tree_01-twig_alpha.jpg。执行 `node tools/stone.cjs 工作目录`。也可在末尾加本地名称，单独生成一种材质。本项目没有打包 Poly Haven 站点的展示图或网页。
 
 
 # 旅人与剑修动捕
