@@ -102,7 +102,7 @@ h1 b:nth-child(4){margin-left:-.132em;font-size:1.14em;transform:translateY(-.01
  .tide{width:64%}.imprint{font-size:12px;top:max(4vh,env(safe-area-inset-top))}.imprint svg{width:32px}
  .passage{margin-top:3vh}.inlay{width:min(33.3vw,59vh)}.primary{height:clamp(40px,11vh,53px);font-size:16px}
  .links{margin-top:.14em;font-size:13px;gap:1em}
- .note{font-size:12px;position:fixed;bottom:1vh;left:5vw;top:auto}
+ .note{font-size:12px;position:absolute;left:-5%;right:auto;top:100%;width:110%;line-height:1.36}
  #chapter{font-size:12px;bottom:4.2vh}#chapter svg{width:36px;height:36px}
 }
 @media(orientation:portrait){
@@ -307,9 +307,9 @@ body:not(.inTrial) .trialNote{display:none}
 #confirm{opacity:0;width:21px;height:21px;transform:translate(-50%,-50%) rotate(45deg);border-radius:8px}
 #confirm:before,#confirm:after{content:'';position:absolute;left:0;top:9.5px;height:2px;width:9px;border-inline:6px solid #fff5a9}
 #confirm:after{transform:rotate(90deg)}
-#ambush{width:103px;height:103px;opacity:0;color:#fc6b40;stroke-width:2;filter:drop-shadow(0 0 3px #510707)}
+#ambush{width:103px;height:103px;opacity:0;color:#fc6b40;stroke-width:2.5}
 #ambush circle{transform:rotate(-90deg);transform-origin:center}
-#focus{position:absolute;left:0;top:0;color:#fffbc2;width:64px;height:64px;filter:drop-shadow(0 0 2px #052528);will-change:transform}
+#focus{position:absolute;left:0;top:0;color:#fffbc2;width:64px;height:64px;will-change:transform}
 #focus.danger{color:#ff8468}#focus svg{width:100%;height:100%;stroke-width:1.19}
 #foes{overflow:hidden}
 .foe,.line,.rule{background:#111d1dee;box-shadow:0 0 0 1px #f6d8968c,0 1px 6px #021116aa;height:4px}
@@ -533,7 +533,7 @@ body:not(.inTrial) .trialNote{display:none}
  <div id="verdict" hidden></div></div>
  <div id="pursuit" hidden></div><div id="wounds"></div><div id="foes"></div><svg id="ambush" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/></svg><div id="confirm"></div><div id="fracture" hidden><span></span><i></i></div>
  <div id="spirit"><svg viewBox="0 0 42 50"><path d="M21 1C17 15 5 17 5 30a16 16 0 0 0 32 0C37 17 25 15 21 1ZM18 19C6 26 9 40 20 42c-9-6-5-9 0-14s4-9 1-13M31 27c4 8-1 13-6 15 6-6 0-9 6-15Z"/></svg><div><span id="phase">剑心</span><span id="vital"></span></div><span class="line"><i id="hp"></i></span></div>
- <div id="flow" hidden></div><div id="focus" hidden><svg viewBox="0 0 48 48"><path d="M6 18l-3 6 3 6 M42 18l3 6-3 6 M18 6l6-3 6 3M18 42l6 3 6-3"/><circle cx="24" cy="24" r="16" stroke-dasharray="8 17.13" transform="rotate(30 24 24)"/></svg></div>
+ <div id="flow" hidden></div><div id="focus" hidden><svg viewBox="0 0 48 48"><defs><g id="sightMark"><path d="M6 18l-3 6 3 6 M42 18l3 6-3 6 M18 6l6-3 6 3M18 42l6 3 6-3"/><circle cx="24" cy="24" r="16" stroke-dasharray="8 17.13" transform="rotate(30 24 24)"/></g></defs><use href="#sightMark" stroke="#071b2b" stroke-width="2.65" opacity=".76"/><use href="#sightMark"/></svg></div>
  <div id="combatKeys">
  <button id="lock" title="锁定或解除 · Tab 切换目标"><kbd>X</kbd>锁敌</button>
  <button id="blink" title="瞬移至目标身边，自动出剑"><kbd>Q</kbd>瞬身<i hidden></i></button>
@@ -685,7 +685,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="passage">
    <div class="inlay"><button id="wxplay" class="primary">进入古城</button></div>
-   <div id="wxbar" hidden><i></i></div><div id="wxinfo" class="note" role="status"></div>
+   <div id="wxbar" role="progressbar" aria-label="载入秘境" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><div id="wxinfo" class="note" role="status"></div>
    <nav class="links" aria-label="入境前">
     <button id="wxview"><svg viewBox="0 0 26 26"><path d="M2 4.5h22v17H2zM2 18l6-6 4 3 5-8 7 11"/><circle cx="8.5" cy="9" r="1.5"/></svg>实机画卷</button>
     <span></span>
@@ -703,7 +703,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 <script>
 (function(){
- var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":698660,"v":"43185acb0f65","hash":"43185acb0f6508d1d467907aa9c5134821d523890410d815b710377d285950d7","parts":[[0,378054,"application/octet-stream"],[28,320606,"application/octet-stream"]]},{"file":"regent.bin","bytes":671426,"v":"f1748a7cbeff","hash":"f1748a7cbeffb136814b5afd64095ebeee92858f354c0e8c62dfd77134007f1a","parts":[[18,348304,"application/octet-stream"],[29,323122,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":89692,"v":"a8c1083c4dc9","hash":"a8c1083c4dc987cde7575641f74ddcd565bf12433b38e15255fec5133bd88015","parts":[[16,89692,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":373374,"v":"df0dfabb43f8","hash":"df0dfabb43f80344e31860d36f79e0f89b8808481734f9ac01afc73b62c0b377","parts":[[20,373374,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1526856,"v":"3f2e26e4a783","hash":"3f2e26e4a783c3b609cef050ea6b3df143d7cb4003625c3539e67bccd6905c6c","parts":[[30,1526856,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":487762,"v":"f5f6a3e57e92","hash":"f5f6a3e57e922890e0781d71493c16d52dfe0428f796f1070fc4aaa542ccde45","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,55900,"image/webp"],[8,30088,"image/webp"],[9,37472,"image/webp"],[10,22338,"image/webp"],[12,61512,"image/webp"],[13,15916,"image/webp"],[15,18672,"image/webp"],[19,2898,"image/webp"],[21,45366,"image/webp"],[22,20898,"image/webp"],[23,31250,"image/webp"],[24,6112,"image/webp"],[26,42732,"image/webp"],[27,1796,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[28,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":618218,"v":"92c7503e9197","hash":"92c7503e9197050bd057e1e9f54eb36edd3662ef90987e7dd720486ec448b622","parts":[[18,321021,"application/octet-stream"],[29,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[11,143260,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[14,211244,"audio/mpeg"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[16,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[17,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[20,337484,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[25,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1528808,"v":"332c871c6d8c","hash":"332c871c6d8c0b6bc8138e3405be86c7364c640cd99deec420af09dcb4617831","parts":[[30,1528808,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
  var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
  if(desktop)play.textContent='载入游戏'
@@ -739,8 +739,11 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  function show(){
    var p=Math.min(96,Math.floor(ready/sum*96))
-   bar.firstChild.style.width=p+'%'
-   play.textContent='载入 '+p+'%'
+   if(bar.getAttribute('aria-valuenow')!==String(p)){
+     bar.firstChild.style.width=p+'%'
+     bar.setAttribute('aria-valuenow',p)
+     play.textContent='载入 '+p+'%'
+   }else if(play.textContent.indexOf('载入 ')!==0)play.textContent='载入 '+p+'%'
  }
  // Use an inactivity timer instead of a fixed deadline. On a busy network
  // the phone can still be receiving the same large file after a minute.
@@ -760,7 +763,10 @@ document.addEventListener('DOMContentLoaded',function(){
      req.onprogress=function(e){
        if(settled)return
        var loaded=e.lengthComputable&&e.total>0?Math.floor(e.loaded/e.total*f.bytes):e.loaded
-       var now=Math.min(loaded,f.bytes-1)
+       // Compressed transfer lengths may refer to the encoded body on one
+       // WebView and the expanded body on another. Reserve the final part
+       // of each file until the size, full digest and resource reads pass.
+       var now=Math.floor(Math.min(f.bytes,loaded)*.92)
        if(now>prev){ready+=now-prev;prev=now;show()}
        watch()
      }
@@ -797,7 +803,7 @@ document.addEventListener('DOMContentLoaded',function(){
    })
  }
  function initialize(){
-   play.textContent='绘制山海';info.textContent='正在唤醒巨鲲，请稍候…';bar.firstChild.style.width='98%'
+   play.textContent='绘制山海';info.textContent='正在唤醒巨鲲，请稍候…';bar.firstChild.style.width='98%';bar.setAttribute('aria-valuenow','98')
    var deadline=Date.now()+45000
    var check=setInterval(function(){
       if(broken){clearInterval(check);return}
@@ -834,9 +840,18 @@ document.addEventListener('DOMContentLoaded',function(){
        }
      }
    }
+   var began=Date.now()
+   var elapsed=setInterval(function(){
+     if(broken||paused||!busy){clearInterval(elapsed);return}
+     var sec=Math.floor((Date.now()-began)*.001)
+     if(sec>=5){
+       var count=Object.keys(completed).length
+       info.textContent='已就绪 '+count+' / '+files.length+'　·　'+(navigator.onLine===false?'等待网络':'载入中 '+sec+' 秒')
+     }
+   },1000)
    var active=[worker(),worker()]
    if(!pass)active.push(worker())
-   await Promise.all(active)
+   try{await Promise.all(active)}finally{clearInterval(elapsed)}
    if(broken)return
    var count=Object.keys(completed).length
    if(count===files.length){initialize();return}
