@@ -548,7 +548,72 @@ body:not(.inTrial) .trialNote{display:none}
  #pause .row{margin-top:10px}
 }
 
-</style></head><body>
+/* Language navigation lives with the guide, clear of the fullscreen button. */
+.links .language{display:inline-flex;white-space:nowrap;align-items:center;gap:.42em;min-height:42px;text-decoration:none;text-shadow:var(--depth);font:500 .96em/1 var(--text);letter-spacing:.024em}
+.links .language:hover{color:#ffdf95}
+.links:has(.language){gap:clamp(9px,1.23vw,23px);letter-spacing:.065em}
+.links:has(.language) svg{width:1.13em;height:1.13em}
+@media(orientation:portrait){.links:has(.language){gap:2.6vw;letter-spacing:.02em;font-size:clamp(13px,3.6vw,21px)}}
+@media(orientation:landscape) and (max-width:820px){.links:has(.language){font-size:clamp(12px,1.7vw,14px);gap:1.2vw}.links:has(.language) svg{display:none}}
+:root:lang(en){--song:Georgia,"Times New Roman",serif;--pen:var(--song);--text:"Segoe UI",system-ui,sans-serif}
+:lang(en) h1{transform:none;font:normal min(5.25vw,10.1vh)/1.04 var(--song);letter-spacing:-.04em;flex-wrap:wrap;margin:.33em auto .16em}
+:lang(en) h1 b:nth-child(n){font-size:1em;font-weight:400;margin:0;transform:none}
+:lang(en) h1 b:first-child{width:100%;font-size:.29em;line-height:1;text-transform:uppercase;letter-spacing:.42em;padding-left:.42em;margin-bottom:.24em;color:#ffe5a2}
+:lang(en) h1 b:nth-child(3){font-style:italic;margin-left:.23em}
+:lang(en) .seal{font-family:Ink,KaiTi,serif;font-size:.205em;align-self:center;transform:rotate(5deg);margin-left:.9em}
+:lang(en) .verse{letter-spacing:.088em;gap:.68em;font-size:clamp(11px,min(1.18vw,2.24vh),25px);white-space:nowrap}
+:lang(en) .verse i{width:2em}
+:lang(en) .imprint{letter-spacing:.16em;text-transform:uppercase}
+:lang(en) .primary{letter-spacing:.055em;text-indent:.055em}
+:lang(en) #chapter :is(strong,small),:lang(en) .links{letter-spacing:.045em}
+:lang(en) .links .language{font-family:"Microsoft YaHei",system-ui,sans-serif}
+:lang(en) :is(.tag,h2,h3,.guide dt,.folio .proem,.screens figcaption,#info,#here,#location small,#district,#tip,#event,#shoot,#hostTitle,#verdict,#gear,#phase,#artsBar,#combatKeys button,#mastery em,#artsBar small,#photo button,.row button,.plain,#readMore,#summon,#keys,#flightLabel){letter-spacing:.016em;text-indent:0}
+:lang(en) :is(#sheet .port,#sheet .port small){letter-spacing:0}
+:lang(en) #sheet .port{font:600 clamp(13px,min(1.11vw,1.63vh),20px)/1.08 var(--text);max-width:16.5%;padding:5px 9px;white-space:normal}
+:lang(en) .port span{min-width:0}
+:lang(en) .port small{font-size:.83em;white-space:normal}
+:lang(en) #location #district{font-size:clamp(15px,1.41vw,26px)}
+:lang(en) #hud .foe.boss:before{content:"Sword Master"}
+:lang(en) #hostTitle{font-size:1.25em}
+:lang(en) #hud :is(#artsBar small,#mastery em){letter-spacing:0;text-indent:0;font-size:.9em}
+:lang(en) #hud #tip{white-space:normal;line-height:1.38;text-align:center}
+:lang(en) .screenToggle span{letter-spacing:0}
+:lang(en) #photo button{padding:0 clamp(9px,1.3vw,28px)}
+:lang(en) .guide dt{font-family:var(--text);font-size:1em;color:#f8d797}
+:lang(en) .guide dl{gap:9px 16px}
+:lang(en) .folio p{line-height:1.63}
+:lang(en) .folio p.proem{letter-spacing:.018em;font-style:italic}
+@media(orientation:portrait){
+ :lang(en) h1{font-size:min(13.8vw,8.2vh)}
+ :lang(en) .verse{font-size:clamp(12px,3.3vw,19px);letter-spacing:.05em}
+}
+@media(max-width:1120px),(max-height:680px){
+ :lang(en) #sheet .port svg{display:none}
+ :lang(en) #sheet .port span{text-align:center}
+ :lang(en) #sheet .port{padding:5px 3px;font-size:clamp(11px,1.36vw,15px)}
+}
+@media(max-width:740px),(orientation:landscape) and (max-height:500px){
+ :lang(en) #sheet .port{max-width:23%;min-width:0;width:22.85%;padding-inline:2px;font-size:clamp(10.5px,2.8vw,14px);line-height:1.12}
+ :lang(en) #sheet .port small{margin-top:4px;font-size:clamp(9px,2.48vw,11px)}
+ :lang(en) #sheet header h2{letter-spacing:.02em}
+ :lang(en) #photo button{padding:0 1.4vw;font-size:clamp(11px,3.3vw,15px)}
+ :lang(en) .touchscreen #location{padding-right:7px}
+ :lang(en) #location #district{font-size:clamp(13px,3.4vw,16px)}
+ :lang(en) #hud #combatKeys button,:lang(en) #hud #artsBar button{letter-spacing:0}
+ :lang(en) .guide dl{gap:7px 12px}
+}
+@media(pointer:coarse){
+ :lang(en) #hud :is(#artsBar small,#mastery em,#combatKeys button){font-size:clamp(9px,2.48vmin,12px)}
+ :lang(en) #hud #summon span{font-size:11px}
+ :lang(en) #photo{gap:4px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ :lang(en) .verse{letter-spacing:.03em;gap:.48em}
+ :lang(en) #sheet .port{padding:3px;font-size:clamp(10px,3.2vh,13px)}
+ :lang(en) #sheet .port small{margin-top:2px;font-size:10px}
+}
+
+</style><link rel="alternate" hreflang="zh-CN" href="./"><link rel="alternate" hreflang="en" href="en.html"></head><body>
 <canvas id="world" tabindex="0"></canvas>
 <div id="veil" class="layer"><div id="title"><button hidden id="enter">入城</button><button hidden id="trial">凌霄剑会</button></div></div>
 <div class="layer" id="hud" hidden>
@@ -764,7 +829,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(e.key==='Tab'&&!book.hidden){
      e.preventDefault();$(document.activeElement===$('closeBook')?'closeFolio':'closeBook').focus()
     }
-    if(book.hidden&&web&&!web.hidden&&gallery.hidden&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON')$('wxplay').click()
+    if(book.hidden&&web&&!web.hidden&&gallery.hidden&&e.key==='Enter'&&!document.activeElement.matches('button,a'))$('wxplay').click()
    }
  },true)
 },{once:true})
@@ -789,7 +854,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <button id="wxview"><svg viewBox="0 0 26 26"><path d="M2 4.5h22v17H2zM2 18l6-6 4 3 5-8 7 11"/><circle cx="8.5" cy="9" r="1.5"/></svg>实机画卷</button>
     <span></span>
     <button id="wxtip"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2.5 5c5-1 7-.3 10.5 2 3-2 6-3 10.5-2v15c-4-.8-7-.5-10.5 2-3.5-2-6-2.8-10.5-2zM13 7v15M5 9l5 1m-5 3 5 1m11-5-5 1m5 3-5 1"/></svg>御剑指南</button>
-   </nav>
+   <span></span><a class="language" href="en.html?v=starfall17b" hreflang="en" lang="en"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a></nav>
   </div>
  </main>
  <button id="chapter" title="查看星海剑鸣玩法">
@@ -802,7 +867,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 <script>
 (function(){
- var files=[{"file":"materials.bin","bytes":1020384,"v":"c6f4fcd9b8c9","hash":"c6f4fcd9b8c99b5dc28ed82c2b9b7ce4b25462f59089f5698462b57d2d535f28","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,22578,"image/webp"],[8,55900,"image/webp"],[9,30088,"image/webp"],[10,11444,"image/webp"],[11,46742,"image/webp"],[12,129296,"image/webp"],[13,14790,"image/webp"],[14,37472,"image/webp"],[15,22338,"image/webp"],[17,2876,"image/webp"],[20,61512,"image/webp"],[21,15916,"image/webp"],[24,18672,"image/webp"],[28,2898,"image/webp"],[29,58520,"image/webp"],[31,45366,"image/webp"],[32,20898,"image/webp"],[33,31250,"image/webp"],[34,6112,"image/webp"],[36,67850,"image/webp"],[38,42732,"image/webp"],[39,1796,"image/webp"],[40,5592,"image/webp"],[42,53506,"image/webp"],[44,119428,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[41,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":454457,"v":"2f2576223be3","hash":"2f2576223be346627921dee29ce84b10a7c1f715c23f8cc5ad0c85728c046288","parts":[[27,157260,"application/octet-stream"],[43,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[16,143260,"application/octet-stream"]]},{"file":"longmen.bin","bytes":479908,"v":"344bd3a368b4","hash":"344bd3a368b4c1924c00ec43a155ad67af8128f188f595540b5526012d29917c","parts":[[18,479908,"application/octet-stream"]]},{"file":"loong.bin","bytes":397954,"v":"87b1e3ec0d2a","hash":"87b1e3ec0d2a4c2a49f837f035c3f601f7a8fa986c262858b53fa308010f0ac7","parts":[[19,397954,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[22,211244,"audio/mpeg"]]},{"file":"paifang.bin","bytes":535079,"v":"9e2c1dda5da0","hash":"9e2c1dda5da0fa1b49711c26225d69e7b32790b1a49b5bb1e7fc89cb7b37e400","parts":[[23,535079,"application/octet-stream"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[25,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[26,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[30,337484,"application/octet-stream"]]},{"file":"ting.bin","bytes":520788,"v":"b656df656bbc","hash":"b656df656bbc4081e3a49336594fa16db44cae9ca41f379e4c043d81bac8bf42","parts":[[35,520788,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[37,131075,"audio/mpeg"]]},{"file":"engine.js","bytes":1729481,"v":"c0673917dab4","hash":"c0673917dab41809a3c0cd4731a3b6df3d0bcca6f813ac8b6f116690075f15d4","parts":[[45,1729481,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
+ var files=[{"file":"materials.bin","bytes":1020384,"v":"c6f4fcd9b8c9","hash":"c6f4fcd9b8c99b5dc28ed82c2b9b7ce4b25462f59089f5698462b57d2d535f28","parts":[[1,25334,"image/webp"],[2,21450,"image/webp"],[3,9874,"image/webp"],[4,17666,"image/webp"],[5,13912,"image/webp"],[6,6576,"image/webp"],[7,22578,"image/webp"],[8,55900,"image/webp"],[9,30088,"image/webp"],[10,11444,"image/webp"],[11,46742,"image/webp"],[12,129296,"image/webp"],[13,14790,"image/webp"],[14,37472,"image/webp"],[15,22338,"image/webp"],[17,2876,"image/webp"],[20,61512,"image/webp"],[21,15916,"image/webp"],[24,18672,"image/webp"],[28,2898,"image/webp"],[29,58520,"image/webp"],[31,45366,"image/webp"],[32,20898,"image/webp"],[33,31250,"image/webp"],[34,6112,"image/webp"],[36,67850,"image/webp"],[38,42732,"image/webp"],[39,1796,"image/webp"],[40,5592,"image/webp"],[42,53506,"image/webp"],[44,119428,"image/webp"]]},{"file":"fiends.bin","bytes":626205,"v":"3bd27deab477","hash":"3bd27deab4773587f6f670659f9624fbcfb5b8feb2b5c22625ddfce17dc1dbde","parts":[[0,340451,"application/octet-stream"],[41,285754,"application/octet-stream"]]},{"file":"regent.bin","bytes":454457,"v":"2f2576223be3","hash":"2f2576223be346627921dee29ce84b10a7c1f715c23f8cc5ad0c85728c046288","parts":[[27,157260,"application/octet-stream"],[43,297197,"application/octet-stream"]]},{"file":"head-81e3c6f1.bin","bytes":143260,"v":"81e3c6f1783a","hash":"81e3c6f1783a96ef8677f59158f652fd901a64b6170cf617683830261e2ea100","parts":[[16,143260,"application/octet-stream"]]},{"file":"longmen.bin","bytes":479908,"v":"344bd3a368b4","hash":"344bd3a368b4c1924c00ec43a155ad67af8128f188f595540b5526012d29917c","parts":[[18,479908,"application/octet-stream"]]},{"file":"loong.bin","bytes":397954,"v":"87b1e3ec0d2a","hash":"87b1e3ec0d2a4c2a49f837f035c3f601f7a8fa986c262858b53fa308010f0ac7","parts":[[19,397954,"application/octet-stream"]]},{"file":"ocean-0ac3c354.mp3","bytes":211244,"v":"0ac3c3547de5","hash":"0ac3c3547de5d6eb6ea8da55d6ceb8982cecbf736a804241bf4bd956080b6a49","parts":[[22,211244,"audio/mpeg"]]},{"file":"paifang.bin","bytes":535079,"v":"9e2c1dda5da0","hash":"9e2c1dda5da0fa1b49711c26225d69e7b32790b1a49b5bb1e7fc89cb7b37e400","parts":[[23,535079,"application/octet-stream"]]},{"file":"plume.bin","bytes":82439,"v":"adc75cc211b9","hash":"adc75cc211b94c731f3977e53aa8ce5e2606ee71d6d2ab63239a609b1613d7b0","parts":[[25,82439,"application/octet-stream"]]},{"file":"portrait.webp","bytes":135734,"v":"0047ba7a1bbd","hash":"0047ba7a1bbd109f0b06b56d82fd3de0772bc0e8142868009927c04facab4a1e","parts":[[26,135734,"image/webp"]]},{"file":"swordsman.bin","bytes":337484,"v":"b749107abbee","hash":"b749107abbee9c50c69b116d55061fa1e2700dbcc79a079392ce0c3a3b535083","parts":[[30,337484,"application/octet-stream"]]},{"file":"ting.bin","bytes":520788,"v":"b656df656bbc","hash":"b656df656bbc4081e3a49336594fa16db44cae9ca41f379e4c043d81bac8bf42","parts":[[35,520788,"application/octet-stream"]]},{"file":"voice-8a241717.mp3","bytes":131075,"v":"8a241717a7d4","hash":"8a241717a7d44a0b5f48c08a7ac1108c2897d56c43b8a038bcaf3e7716e0eb54","parts":[[37,131075,"audio/mpeg"]]},{"file":"starfall.js","bytes":1752911,"v":"cfe643a5aaee","hash":"cfe643a5aaeef8cb6e5b1056eef539c59adadec129c60a1c7fa61d1544db56e9","parts":[[45,1752911,"text/javascript"]]}],sum=0,ready=0,busy=false,started=false,broken=false,scene=false;
  var $=function(id){return document.getElementById(id)},info=$('wxinfo'),play=$('wxplay'),bar=$('wxbar'),portal=$('wx'),screen=$('wxscreens')
  var desktop=window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(pointer:coarse)').matches
  if(desktop)play.textContent='载入游戏'
