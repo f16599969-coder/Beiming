@@ -1,0 +1,308 @@
+The Inverted Sea · Starfall / 倒悬之海 · 星海剑鸣
+
+本作沿用了《北冥》的独立鲲鸣音轨，相关录音资料见下文。
+# 《倒悬之海》星海剑鸣
+
+- 标题画面 assets/title.webp 是为本作生成的静态原创封面插画。实机画卷取自游戏的 WebGL 帧缓冲。游戏场景在浏览器中实时渲染。
+- 地图、罗盘、技能符号及二十八宿阵纹由本项目绘制，阵盘使用扫描金属纹理。字形采用 Ma Shan Zheng 的子集，许可文本随 credits.txt 提供。
+- 下文保留《北冥》原声音频的制作说明与录音署名。本项目打包的是 kun.mp3 独立鲲鸣，原片的混音、母带和制作工程不在本游戏包中。
+
+# 《北冥》声音制作记录
+
+**母带**  [master.wav](master.wav) 是 24.000 秒的成片立体声混音。[kun.wav](kun.wav) 是 10.500 秒的鲲鸣独立音轨，保留尾音。两者均为 48 kHz、24 位 PCM。
+
+**鲲的声音**  前段高鸣来自座头鲸歌。3 秒后的主长啸由同一片鲸歌的两种降速版本交叠，保留原声的滑音、换气和颤动。阿拉斯加的另一段鲸鸣在较远处回应。近处的低鸣和两侧反射增强了体量感。这是一段为神话生物设计的复合声音。
+
+**乐谱**  《金翼》用五声音阶写成。琴弦、铜钵、弓弦、圆号、合唱、鼓膜和气流由脚本逐声部合成。音乐从水下持续音过渡到近景的拨弦，在 18.5 秒展开合奏。没有使用现成曲目。
+
+## 录音与来源
+
+| 片中用途 | 录音、提供者及原始页面 | 标示许可 |
+| --- | --- | --- |
+| 鲲鸣主体、前奏和低鸣 | [Humpbackwhale2.ogg · Spyrogumas](https://commons.wikimedia.org/wiki/File:Humpbackwhale2.ogg) | CC0 1.0 |
+| 远处座头鲸上行呼声 | [Akhumphi1x.ogg · NOAA PMEL，阿拉斯加，1999 年冬](https://commons.wikimedia.org/wiki/File:Akhumphi1x.ogg) | 公有领域，PD-USGov-NOAA |
+| 鲲鸣短促应答 | [Humpback Whale · National Park Service，阿拉斯加冰川湾](https://www.nps.gov/subjects/sound/sounds-humpback-whale.htm) | NPS Sound Gallery 公有领域 |
+| 海水翻腾与振翅的低频层 | [Thunder · NPS Natural Sounds and Night Skies Division](https://www.nps.gov/subjects/sound/sounds-thunder.htm) | NPS Sound Gallery 公有领域 |
+| 赤尾鵟长啸 | [R30-34-Red Tailed Hawk.wav · craigsmith](https://freesound.org/people/craigsmith/sounds/479610/) | CC0 1.0 |
+| 破水浪涌 | [Watersplash · Sheyvan](https://freesound.org/people/Sheyvan/sounds/469608/) | CC0 1.0 |
+| 气泡与水花 | [5 meters dive.wav · bruno.auzet](https://freesound.org/people/bruno.auzet/sounds/529794/) | CC0 1.0 |
+| 羽片摩擦及下压的拟音 | [wing flaps layered.wav · martian](https://freesound.org/people/martian/sounds/19295/) | CC0 1.0 |
+
+[CC0 1.0 声明](https://creativecommons.org/publicdomain/zero/1.0/) · [NPS 声音库与授权说明](https://www.nps.gov/subjects/sound/gallery.htm) · [冰川湾水听录音项目](https://www.nps.gov/glba/learn/nature/soundclips.htm)
+
+Freesound 取自其高质量 MP3 试听文件，录音均经过截取、变速、滤波与空间处理。声音库的其他备选文件未加入混音。脚本实际使用的 8 个文件与校验值列于 [field-sources.csv](field-sources.csv)。
+
+## 合成与校验
+
+在安装 procedural-audio 的 Windows 环境下，可在本目录中运行下列命令。运行会重新生成同名 WAV。
+
+~~~powershell
+$soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
+& $soundPython -X utf8 .\master.py
+~~~
+
+[master.py](master.py) 内以秒标明视听同步点。用 --kun 可只生成鲲鸣。脚本依赖 procedural-audio 的 audio_kit，以及 NumPy、SciPy、SoundFile、pyloudnorm 和 Matplotlib。
+
+母带共 1,152,000 采样帧，综合响度 −15.2 LUFS，四倍过采样测得峰值约 −1.42 dBTP。已分段试听成片音频，并在 258–6700 Hz 单声道模拟下复听鲲鸣。3–7.7 秒内，混音前鲸鸣分轨在 250–5000 Hz 频段的均方根电平比其余声部之和高约 11.8 dB。该模拟没有使用真机扬声器。
+
+
+# 角色模型与贴图来源
+
+本页记录其他剑修使用的头部、发根和共用的织物来源。当前主角的头部与袍服出处见 assets/immortal/SOURCES.md，动捕出处见 assets/motion/SOURCES.md。饰件、衣纹、动态发束和动作混合由本工程完成，以下外部资产经过裁切、变形、重新分配纹理坐标和压缩。成品已经嵌入离线游戏。
+
+## 头部、眼睛、眉睫与发型
+
+- [MakeHuman 建模资产许可](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md) 与 [MakeHuman 系统资产清单](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) 标明下列美术资产适用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+- 使用 [hm08 基础网格](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) 和 [macrodetails 形态](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data/targets/macrodetails) 中的 asian-male-young.target、caucasian-male-young.target。原资产署名 Manuel Bastioni、Data Collection AB、Joel Palmius、Jonas Hauquier。仅保留头颈部分，在游戏中适配旅人的头冠和骨架。
+- [系统资产包](https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip) 中使用 young_asian_male 的头部贴图区域、low-poly 眼球、brown 眼睛贴图、eyebrow005、eyelashes01 和 ponytail01 的发根部分。
+- 上述头部网格和贴图分别合并为 features.bin 与 portrait.webp。顶点坐标、局部贴图坐标和索引采用 16 位量化。游戏代码在运行时追加头冠、鬓发、披帛等，眼睑、眼神和发束均受动作驱动。
+
+## 衣料
+
+- [Poly Haven 的 Crepe Satin](https://polyhaven.com/a/crepe_satin)，摄影 colormass，处理 Rico Cilliers。[Poly Haven 资产许可](https://polyhaven.com/license) 为 CC0 1.0。
+- 从 1K OpenGL 法线、漫反射和粗糙度数据提取织物起伏与表面明暗，压缩重排至 crepe.webp。仅使用官网下载的纹理数据文件。
+
+所有贴图在游戏内本地取用，游玩无需联网请求这些来源。
+
+## 星海剑鸣 · 月白青衫
+
+以下材质由 LivePBR 以 [CC0 1.0](https://livepbr.com/license/) 发布。项目保留运行时贴图，并在 Blender 主角工程中打包使用的图片。美术处理包含裁切、缩放、通道组合、绑到曲面、刺绣与色相调整。
+
+| 原包标识 | 来源 | 本地输出 |
+|---|---|---|
+| hair | [Natural Black Straight Hair Cards](https://livepbr.com/textures/natural-black-straight-hair-cards/) | strands.webp 原色和透明度，fibre.webp 法线 XY 与发丝 ID |
+| ivory | [Ivory Cloud Damask Lingluo Silk](https://livepbr.com/textures/ivory-cloud-damask-lingluo-silk/) | lingluo.webp 绫罗，warp.webp 织纹法线 |
+| wave | [Peacock Teal Sea Wave Yunjin Silk](https://livepbr.com/textures/peacock-teal-sea-wave-yunjin-silk/) | yunjin.webp 云锦 |
+| red | [Crimson Gold Lotus Hanfu Brocade](https://livepbr.com/textures/crimson-gold-lotus-hanfu-brocade/) | crimson.webp 绛红织金 |
+| iris | [Deep Chestnut Brown Human Eye Iris](https://livepbr.com/textures/deep-chestnut-brown-human-eye-iris/) | chestnut.webp 虹膜 |
+| skin | [Fair Natural Pore Human Skin](https://livepbr.com/textures/fair-natural-pore-human-skin/) | complexion.webp 肤质法线 |
+
+仅重做上述派生贴图才需下载这六份原包。将 1K 版本存到 SEA_WORK 目录，按 silk-原包标识.zip 命名，执行 `node tools/fabric.cjs`。脚本先核对所有原包的 SHA-256。运行游戏和重建网页均不需要联网获取该批原包。
+
+
+# 星海剑鸣 · 人物、邪魔与声音
+
+- 主角内袍取自 Mint 的 [Chinese Emperor](https://mint.gg/free-3d-models/chinese-emperor)，原始 regent.glb 为 19,196 个三角面，包含材质。保留内袍及侧褶，按角色比例调整骨骼权重。交领、外衫、分片衣摆、佩玉、宽袖、披帛、束冠与发束另行设计并制作。
+- 主角的面部取自 Mint 的 [East Asian Man Head](https://mint.gg/free-3d-models/east-asian-man-head)，原始 youth.glb 为 19,348 个三角面。适配了头骨、下颌、眉眼、额纹与眨眼，保留本作的发冠与动态发束。两件模型都按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可发布，下载时为静态网格。骨架、蒙皮和动作混合由项目完成。
+
+## 其他剑修与龙吟
+
+- [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。用于部分对手。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
+- [Ancient Chinese Warrior](https://mint.gg/free-3d-models/ancient-chinese-warrior)，由 Mint 发布为 CC0 1.0。原始模型 general.glb 有 19,664 个三角面，游戏取用头盔与盔缨并重新适配头骨和发束。
+- [Dragon Roar.wav](https://freesound.org/people/icyjim/sounds/435207/)，icyjim，Freesound，CC0 1.0。使用音效页面的高品质 MP3 版本作为 roar.mp3。游戏通过 Web Audio 调制音高、音量包络和声源位置，混入原创合成声。
+- 每个源模型各保留一份。tools/bundle.cjs 对运行时资产做量化和纹理压缩。src/regalia.js 负责造型和动作绑定。面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。
+
+## 天隙与蚀曜
+
+- 终战铠甲采用 Mint 的 [Armored Demon Lord](https://mint.gg/free-3d-models/armored-demon-lord)，archon.glb 原始模型 19,278 三角面。依据铠甲纹理和面盔开孔加入灼痕、眼焰、随蓄力发光的胸甲，顶点动画驱动翼、手臂和衣角。烛轮、悬矛和裂隙由实时着色器生成。
+- 两波邪魔共用 Mint 的 [Fantasy Dragon Skull](https://mint.gg/free-3d-models/fantasy-dragon-skull)，wraith.glb 原始模型 18,710 三角面。按阵营变化眼焰、骨色、尾焰和动作，不重复加载网格。
+- 两项源模型均为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，保留原彩色、粗糙度和法线贴图。官方来源和作者可经上方链接核查。战斗音效由 Web Audio 实时合成。
+
+## 宗门和龙门
+
+以下静态原模来自 Mint，下载页均注明 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。三维比例、材质、空间布置、灯光、动作、实体碰撞与机关由本作重新适配。
+
+| 源文件 | 来源 | 原始三角面 | SHA-256 |
+|---|---|---:|---|
+| loong.glb | [Chinese Dragon](https://mint.gg/free-3d-models/chinese-dragon) | 19,958 | 8A1FB2051293D69A6F6955A7494868088B210978E8D67D777D7805A1BD6AAA7A |
+| paifang.glb | [Chinese Paifang Archway](https://mint.gg/free-3d-models/chinese-paifang-archway) | 19,142 | 8CB0870A9D065A8AEA502CCC62EB606AFB1466D1A6BFBCC0AE1FF6B756AFFD45 |
+| ting.glb | [Chinese Temple Pavilion](https://mint.gg/free-3d-models/chinese-temple-pavilion) | 19,056 | 02403A5C348FADE5C59F51CDF652704C3D2308B3BD2279E0DCA0286787E15F94 |
+
+重制通过 src/archonRig.js、src/eclipseCrown.js 和 src/cataclysm.js 为蚀曜魔君制作铠甲动作、兵器与独立攻防阶段。龙门的逆瀑、回声、金鲤与赤龙迎珠在 src/dragonGate.js 实时计算。
+
+
+# 星海剑鸣 · 建筑、山石与植被
+
+下列资产来自 [Poly Haven](https://polyhaven.com/en/license)，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可使用。作者名单来自 Poly Haven 的资产目录。
+
+| 本地名称 | 材质 | 作者 | 游戏中的位置 |
+| --- | --- | --- | --- |
+| timber | [Rough Wood](https://polyhaven.com/a/rough_wood) | Rob Tuytel | 门窗、梁柱、栈道 |
+| tile | [Grey Roof 01](https://polyhaven.com/a/grey_roof_01) | Rob Tuytel | 瓦顶、塔檐 |
+| wall | [Worn Mossy Plasterwall](https://polyhaven.com/a/worn_mossy_plasterwall) | Amal Kumar | 斑驳的外墙 |
+| ashlar | [Seaworn Stone Tiles](https://polyhaven.com/a/seaworn_stone_tiles) | Dimitrios Savva | 湿石街、基座、星阙台阶 |
+| granite | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi 摄影，Rico Cilliers 处理 | 山峦表面、岩壁颗粒 |
+| cliff | [Marble Cliff 04](https://polyhaven.com/a/marble_cliff_04) | Amal Kumar | 山脊、海底礁壁、天外浮岛 |
+| basalt | [Dark Rock](https://polyhaven.com/a/dark_rock) | Amal Kumar | 浮岛下部、玄岩和山体断面 |
+| bronze | [Metal Plate 02](https://polyhaven.com/a/metal_plate_02) | Rob Tuytel | 金属阵纹、浑天仪、魔君甲胄表面 |
+| moss | [Mossy Rock](https://polyhaven.com/a/mossy_rock) | Rob Tuytel | 星阙山石的苔藓层 |
+| pine | [Pine Tree 01](https://polyhaven.com/a/pine_tree_01) | Rob Tuytel 摄影，Rico Cilliers 建模 | 从松枝的颜色与透明通道裁取针叶，组成随风摆动的树冠 |
+
+除松枝外，从各素材的官方文件清单下载 1K JPG 的 Diffuse、nor_gl 和 arm 三张贴图，依清单校验 MD5。将颜色与环境遮蔽合成，按场景统一色调。后缀 -nr 的 WebP 以 RG 存切线空间的法线 XY，B 存粗糙度。山体使用三个投影方向，避免陡壁或悬崖底部纹理拉长。
+
+assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图重新处理，在一个工作目录中按 <slug>.json 保存 https://api.polyhaven.com/files/<slug> 的清单，并将三个来源文件分别命名为 <slug>-Diffuse.jpg、<slug>-nor_gl.jpg 和 <slug>-arm.jpg。松枝用 pine_tree_01-twig_diff.jpg 和 pine_tree_01-twig_alpha.jpg。执行 `node tools/stone.cjs 工作目录`。也可在末尾加本地名称，单独生成一种材质。本项目没有打包 Poly Haven 站点的展示图或网页。
+
+## 星衡殿 · 梁枋与朱柱
+
+下列两种材质由 [LivePBR](https://livepbr.com/license/) 发布。2026 年 12 月 20 日取得 1K PBR 版本，两份原包内的 LICENSE-CC0.txt 均标为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+
+| 文件 | 原材质 | 使用及加工 |
+| --- | --- | --- |
+| xuanzi.webp | [Temple Xuanzi Spiral Floral Painted Timber Beam](https://livepbr.com/textures/temple-xuanzi-spiral-painted-beam/) | 保留中间一排三朵旋花和金边，结合原金属遮罩调整金线粗糙度。按横枋各面单独展开，避免长梁拉伸图案。 |
+| vermilion.webp | [Imperial Vermilion Lacquered Palace Pillar Wood](https://livepbr.com/textures/imperial-vermilion-lacquered-pillar-wood/) | 将朱漆色与木纹的明暗分开调整，沿柱身纵向铺设。 |
+
+两张 WebP 的 RGB 来自原色、环境遮蔽和高度，Alpha 保存线性粗糙度。游戏与 Blender 均按不透明材质读取。重制时将两个页面的 1K PBR ZIP 分别另存为 `xuanzi.zip` 和 `vermilion.zip`，置于 `SEA_WORK` 指定的工作目录。项目根目录执行 `node tools/temple-finish.cjs`，脚本先核验原包 SHA-256，可加参数 `xuanzi` 或 `vermilion` 单独处理一项。游戏运行和日常构建不依赖原包。
+
+## 龙门赤龙
+
+龙鳞采用 LivePBR [Crimson Volcanic Fire Dragon Scales](https://livepbr.com/textures/crimson-volcanic-fire-dragon-scales/)，按 [CC0 1.0](https://livepbr.com/license/) 发布。将 1K 原包存为 SEA_WORK 下的 `shrine-scaled.zip`，用 `node tools/firedrake.cjs` 核对源包并生成 768 像素的 `dawnscale.webp`。RG 保存线性法线 XY，B 来自原色红通道，Alpha 保存高度。保留龙身原有设色，仅在鳞片上叠加细节。
+
+
+# 旅人与剑修动捕
+
+动作源自 [Open Motion Project by ACCAD/The Ohio State University](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)，采用 [Creative Commons Attribution 3.0 Unported（CC BY 3.0）](https://creativecommons.org/licenses/by/3.0/) 许可。下述动作数据已经裁切、重定向并混合，原始作者未参与本游戏制作。
+
+| 原始档案 | 取用片段（30 fps，首帧为 0） | 用途 |
+|---|---|---|
+| [Male 1](https://accad.osu.edu/sites/accad.osu.edu/files/Male1_bvh.zip) | Male1_B3_Walk.bvh，约 31 至 132 帧，取三次右脚着地周期 | 步行 |
+| Male 1 | Male1_C03_Run.bvh，第 8.4 至 27.7 帧插值 | 奔跑 |
+| Male 1 | Male1_A2_Sway.bvh，第 14 至 134 帧，每 4 帧采样一次 | 站立重心换脚和御剑时躯干平衡 |
+| [Male 2](https://accad.osu.edu/sites/accad.osu.edu/files/Male2_bvh.zip) | Male2_E2_JabRight.bvh，第 18 至 43 帧 | 快速出手和回收 |
+| Male 2 | Male2_E4_CrossRight.bvh，第 11 至 44 帧 | 近战一式转髋、转肩和重心前移 |
+| Male 2 | Male2_E20_DodgeRight.bvh，第 14 至 54 帧 | 闪避压肩与回正，向左时镜像 |
+| Male 2 | Male2_E17_BlockMiddleHigh.bvh，第 9 至 28 帧 | 格挡抬臂与重心后移 |
+| Male 2 | Male2_C19_RunToJumpToWalk.bvh，第 10 至 46 帧 | 起跳、提膝、展臂、落地收势 |
+| Male 2 | Male2_D1_StandToReady.bvh，第 8 至 42 帧，每 2 帧采样一次 | 登剑过渡时肩、肘、腕的发力节奏 |
+| Male 2 | Male2_E8_UppercutRight.bvh，第 7 至 40 帧 | 近战二式的屈髋、蹬地与转肩 |
+| Male 2 | Male2_E12_BackfistRight.bvh，第 17 至 46 帧 | 近战三式的反身与随挥 |
+
+游戏内嵌 `takes.json`。移动周期保留演员骨盆、脊柱、头颈、肩臂、手腕、足踝的运动，去除水平根位移，并按游戏地面、靴底和腿长重新解算落足。战斗截取第二位演员的徒手武术动作，叠加在原有剑招和施法动画上，使发力、命中和收招跟随技能时间。剑刃轨迹、御剑姿态、灵气悬停、游泳、手指结印、披帛及发束由游戏实时驱动。起跳与落地按垂直速度重新定时，支持不同起落高度。
+
+## 重新生成动作
+
+安装项目依赖后，从上表官网下载两份 ZIP，将表中 11 个 BVH 文件解压至同一目录。在项目根目录执行以下命令，参数为 BVH 所在目录。
+
+```powershell
+node assets/motion/retarget.mjs "./ACCAD"
+node qa/motion-dynamics.cjs
+node qa/capture17.cjs
+```
+
+转换脚本使用 Three.js 的 BVHLoader 求出世界关节位置，校正前向、标定骨长并重采样。改编后的距离与角度用万分之一米和万分之一弧度量化。游戏运行和离线版均无须下载源 ZIP。
+
+本版 `takes.json` 共 33,538 字节。使用上表文件连续两次转换获得相同的 SHA-256 值 `0537F75BE55724DEA22BCD9D644FBF6090344DC82E6C15C3157014004E008EB8`。
+
+`qa/capture17.cjs` 在与游戏相同骨长的独立骨架上检查转身、跑跳、灵气、御剑接地和近战。脚滑测量只计脚尖或脚跟连续两次采样距平地不超过 2 毫米的时段，抵消角色位移后计算平均水平漂移。该指标不反映渲染帧率，长袖、发束和衣摆仍需看实际游戏画面。
+
+下载时记录的 SHA-256 校验值如下。
+
+- Male1_bvh.zip · `1CD26AEAC2EE7F20E3C0FE5082E633201BB136A714AE8F684A4F34C4421F4627`
+- Male2_bvh.zip · `F30DC56F8557D4B9F1BD6B8B0C4218C076471DE0A9C1A20F3BC4A8B776CC14B1`
+
+
+Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2018 The MaShanZheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

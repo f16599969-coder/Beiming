@@ -1,0 +1,10 @@
+node_modules/
+wx-site/
+dist/
+work/
+倒悬之海.html
+qa/*.jpg
+qa/*.png
+qa/*.json
+*.zip
+*.log

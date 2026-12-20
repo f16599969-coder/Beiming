@@ -1,0 +1,45 @@
+<section id="codex" class="layer" role="dialog" aria-modal="true" aria-label="行记" hidden>
+ <div class="folio paper">
+ <header><h2 id="folioHeading">御剑指南</h2><button id="closeBook" class="round close" aria-label="合起行记">×</button></header>
+ <div id="folioHelp">__GUIDE__<p class="finePrint keyboard">进入古城后，移动鼠标可连续转向，停手即停。按 I 释放鼠标，点画面恢复。窗口限制锁定时，贴近左右边缘可持续转向，往回挪就停。水中按 F 切换游泳。按 U 换装，按 Y 更换面具。</p>__NETWORK__</div>
+ <div id="folioStory" hidden>
+ <p class="proem">天海裂处，星辰尽坠。</p>
+ <h3>龙门悬瀑</h3><p>在天外星阙殿前点亮七星灯，循星而上，或在舆图直达龙门。沿桥穿过水帘，叩珠唤龙。中途向右登上悬阶，敲响听雨亭的铜钟，回望鱼群逆瀑登天。</p>
+ <h3>天倾</h3><p>施放<span class="keyboard">第六式</span>「天倾」，七剑横扫秘境。清除裂隙中两波邪魔后，蚀曜魔君才会现身。</p>
+ <h3>护山大阵</h3><p>穿过天海，登上天外星阙。连击宗门三次，护山阵便会降下剑雨。红环合拢时<span class="keyboard">按 Z </span>瞬移避开，或连施两次天倾破阵。</p>
+ <h3>岁逆</h3><p><span class="keyboard">按 T </span><span class="finger">在菜单中点</span>「修复山河」，可重聚山石与楼阁，关闭天隙。魔君一旦在大世界被击败，封印便会记入本地存档，修复山河也不会解除。想再战可去问剑台。</p>
+ </div>
+ <button id="closeFolio" class="plain">返回</button>
+ </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var $=function(id){return document.getElementById(id)},book=$('codex'),previous
+ function read(lore){
+  previous=document.activeElement
+  $('folioHelp').hidden=lore;$('folioStory').hidden=!lore
+  $('folioHeading').textContent=lore?'星海剑鸣':'御剑指南'
+  book.hidden=false;book.firstElementChild.scrollTop=0;$('closeBook').focus({preventScroll:true})
+ }
+ function close(){
+  book.hidden=true
+  if(previous)previous.focus({preventScroll:true})
+  if(window.__leaveBook)window.__leaveBook()
+ }
+ $('wxtip').onclick=function(){read(false)}
+ $('chapter').onclick=function(){read(true)}
+ $('closeFolio').onclick=$('closeBook').onclick=close
+ book.onclick=function(e){if(e.target===book)close()}
+ document.addEventListener('keydown',function(e){
+   var web=$('wx'),gallery=$('wxscreens')
+   if(!book.hidden||web&&!web.hidden){
+    e.stopImmediatePropagation()
+    if(e.key==='Escape'){if(!book.hidden)close();else if(!gallery.hidden)$('wxback').click()}
+    if(e.key==='Tab'&&!book.hidden){
+     e.preventDefault();$(document.activeElement===$('closeBook')?'closeFolio':'closeBook').focus()
+    }
+    if(book.hidden&&web&&!web.hidden&&gallery.hidden&&e.key==='Enter'&&!document.activeElement.matches('button,a'))$('wxplay').click()
+   }
+ },true)
+},{once:true})
+</script>

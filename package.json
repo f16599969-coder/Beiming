@@ -1,0 +1,25 @@
+{
+  "name": "sea-above-the-city",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "build:en": "node build.cjs --english",
+    "test": "node qa/check.cjs",
+    "test:rig": "node qa/capture17.cjs && node qa/motion-dynamics.cjs && node qa/hands17.cjs && node qa/immortalHair17.cjs && node qa/flowSilk17.cjs && node qa/rigPerformance17.cjs",
+    "test:world": "node qa/eclipse17.mjs && node qa/archon17.mjs && node studio/extract-temple.mjs --check && node studio/extract-judgement.mjs --check",
+    "test:release": "node qa/localRelease17.cjs",
+    "build:wx": "node build.cjs && node wx-build.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/ma-shan-zheng": "^5.3.2",
+    "@napi-rs/canvas": "0.1.100",
+    "esbuild": "0.28.2",
+    "jsqr": "1.4.0",
+    "playwright": "1.62.1",
+    "qrcode": "1.5.4",
+    "sharp": "^0.34.5"
+  }
+}
