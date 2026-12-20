@@ -1,7 +1,7 @@
-倒悬之海 · 北冥行记
+倒悬之海 · 星海剑鸣
 
 本作沿用了《北冥》的独立鲲鸣音轨，相关录音资料见下文。
-# 《倒悬之海》天隙劫临
+# 《倒悬之海》星海剑鸣
 
 - 标题画面 assets/title.webp 是为本作生成的静态原创封面插画。实机画卷取自游戏的 WebGL 帧缓冲。游戏场景在浏览器中实时渲染。
 - 地图、罗盘、技能符号及二十八宿阵纹由本项目绘制，阵盘使用扫描金属纹理。字形采用 Ma Shan Zheng 的子集，许可文本随 credits.txt 提供。
@@ -64,9 +64,25 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 
 所有贴图在游戏内本地取用，游玩无需联网请求这些来源。
 
-# 天隙劫临 · 人物、邪魔与声音
+## 星海剑鸣 · 月白青衫
 
-- 主角的袍服使用 Mint 的 [Chinese Emperor](https://mint.gg/free-3d-models/chinese-emperor)，原始 regent.glb 为 19,196 个三角面，包含材质。保留交领袍、衣袖与腰带，裁掉被覆盖的原头部和垂珠，按旅人的比例重设骨骼权重，衣摆与袖口随风、动作和水流形变。
+以下材质由 LivePBR 以 [CC0 1.0](https://livepbr.com/license/) 发布。项目保留运行时贴图，并在 Blender 主角工程中打包使用的图片。美术处理包含裁切、缩放、通道组合、绑到曲面、刺绣与色相调整。
+
+| 原包标识 | 来源 | 本地输出 |
+|---|---|---|
+| hair | [Natural Black Straight Hair Cards](https://livepbr.com/textures/natural-black-straight-hair-cards/) | strands.webp 原色和透明度，fibre.webp 法线 XY 与发丝 ID |
+| ivory | [Ivory Cloud Damask Lingluo Silk](https://livepbr.com/textures/ivory-cloud-damask-lingluo-silk/) | lingluo.webp 绫罗，warp.webp 织纹法线 |
+| wave | [Peacock Teal Sea Wave Yunjin Silk](https://livepbr.com/textures/peacock-teal-sea-wave-yunjin-silk/) | yunjin.webp 云锦 |
+| red | [Crimson Gold Lotus Hanfu Brocade](https://livepbr.com/textures/crimson-gold-lotus-hanfu-brocade/) | crimson.webp 绛红织金 |
+| iris | [Deep Chestnut Brown Human Eye Iris](https://livepbr.com/textures/deep-chestnut-brown-human-eye-iris/) | chestnut.webp 虹膜 |
+| skin | [Fair Natural Pore Human Skin](https://livepbr.com/textures/fair-natural-pore-human-skin/) | complexion.webp 肤质法线 |
+
+仅重做上述派生贴图才需下载这六份原包。将 1K 版本存到 SEA_WORK 目录，按 silk-原包标识.zip 命名，执行 `node tools/fabric.cjs`。脚本先核对所有原包的 SHA-256。运行游戏和重建网页均不需要联网获取该批原包。
+
+
+# 星海剑鸣 · 人物、邪魔与声音
+
+- 主角内袍取自 Mint 的 [Chinese Emperor](https://mint.gg/free-3d-models/chinese-emperor)，原始 regent.glb 为 19,196 个三角面，包含材质。保留内袍及侧褶，按角色比例调整骨骼权重。交领、外衫、分片衣摆、佩玉、宽袖、披帛、束冠与发束另行设计并制作。
 - 主角的面部取自 Mint 的 [East Asian Man Head](https://mint.gg/free-3d-models/east-asian-man-head)，原始 youth.glb 为 19,348 个三角面。适配了头骨、下颌、眉眼、额纹与眨眼，保留本作的发冠与动态发束。两件模型都按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可发布，下载时为静态网格。骨架、蒙皮和动作混合由项目完成。
 
 ## 其他剑修与龙吟
@@ -74,7 +90,7 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 - [Anime Wuxia Swordsman](https://mint.gg/free-3d-models/anime-wuxia-swordsman)，由 Mint 发布为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始模型 wuxia.glb 有 19,122 个三角面，含贴图。用于部分对手。将长发与衣装分开处理，重建骨骼权重和衣片动态。角色面部另外采用 MakeHuman 的可动头部和肤质，详见 assets/avatar/SOURCES.md。
 - [Ancient Chinese Warrior](https://mint.gg/free-3d-models/ancient-chinese-warrior)，由 Mint 发布为 CC0 1.0。原始模型 general.glb 有 19,664 个三角面，游戏取用头盔与盔缨并重新适配头骨和发束。
 - [Dragon Roar.wav](https://freesound.org/people/icyjim/sounds/435207/)，icyjim，Freesound，CC0 1.0。使用音效页面的高品质 MP3 版本作为 roar.mp3。游戏通过 Web Audio 调制音高、音量包络和声源位置，混入原创合成声。
-- 六个源模型各保留一份。tools/bundle.cjs 在构建时仅提取所用部分、量化几何、压缩纹理。src/regalia.js 在运行时完成造型和动作绑定。佩戴的面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。这里未使用其他游戏的角色或战斗资产。
+- 每个源模型各保留一份。tools/bundle.cjs 对运行时资产做量化和纹理压缩。src/regalia.js 负责造型和动作绑定。面具和贴金曲线由 src/faceplate.js 生成。模型原始精度与运行时叠加的几何细节分别计算。
 
 ## 天隙与蚀曜
 
@@ -82,8 +98,20 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 - 两波邪魔共用 Mint 的 [Fantasy Dragon Skull](https://mint.gg/free-3d-models/fantasy-dragon-skull)，wraith.glb 原始模型 18,710 三角面。按阵营变化眼焰、骨色、尾焰和动作，不重复加载网格。
 - 两项源模型均为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，保留原彩色、粗糙度和法线贴图。官方来源和作者可经上方链接核查。战斗音效由 Web Audio 实时合成。
 
+## 宗门和龙门
 
-# 天隙劫临 · 建筑、山石与植被
+以下静态原模来自 Mint，下载页均注明 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。三维比例、材质、空间布置、灯光、动作、实体碰撞与机关由本作重新适配。
+
+| 源文件 | 来源 | 原始三角面 | SHA-256 |
+|---|---|---:|---|
+| loong.glb | [Chinese Dragon](https://mint.gg/free-3d-models/chinese-dragon) | 19,958 | 8A1FB2051293D69A6F6955A7494868088B210978E8D67D777D7805A1BD6AAA7A |
+| paifang.glb | [Chinese Paifang Archway](https://mint.gg/free-3d-models/chinese-paifang-archway) | 19,142 | 8CB0870A9D065A8AEA502CCC62EB606AFB1466D1A6BFBCC0AE1FF6B756AFFD45 |
+| ting.glb | [Chinese Temple Pavilion](https://mint.gg/free-3d-models/chinese-temple-pavilion) | 19,056 | 02403A5C348FADE5C59F51CDF652704C3D2308B3BD2279E0DCA0286787E15F94 |
+
+重制通过 src/archonRig.js、src/eclipseCrown.js 和 src/cataclysm.js 为蚀曜魔君制作铠甲动作、兵器与独立攻防阶段。龙门的逆瀑、回声、金鲤与赤龙迎珠在 src/dragonGate.js 实时计算。
+
+
+# 星海剑鸣 · 建筑、山石与植被
 
 下列资产来自 [Poly Haven](https://polyhaven.com/en/license)，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 许可使用。作者名单来自 Poly Haven 的资产目录。
 
@@ -104,6 +132,21 @@ $soundPython = Join-Path $env:LOCALAPPDATA 'SoundSkills\venv\Scripts\python.exe'
 
 assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图重新处理，在一个工作目录中按 <slug>.json 保存 https://api.polyhaven.com/files/<slug> 的清单，并将三个来源文件分别命名为 <slug>-Diffuse.jpg、<slug>-nor_gl.jpg 和 <slug>-arm.jpg。松枝用 pine_tree_01-twig_diff.jpg 和 pine_tree_01-twig_alpha.jpg。执行 `node tools/stone.cjs 工作目录`。也可在末尾加本地名称，单独生成一种材质。本项目没有打包 Poly Haven 站点的展示图或网页。
 
+## 星衡殿 · 梁枋与朱柱
+
+下列两种材质由 [LivePBR](https://livepbr.com/license/) 发布。2026 年 12 月 20 日取得 1K PBR 版本，两份原包内的 LICENSE-CC0.txt 均标为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。
+
+| 文件 | 原材质 | 使用及加工 |
+| --- | --- | --- |
+| xuanzi.webp | [Temple Xuanzi Spiral Floral Painted Timber Beam](https://livepbr.com/textures/temple-xuanzi-spiral-painted-beam/) | 保留中间一排三朵旋花和金边，结合原金属遮罩调整金线粗糙度。按横枋各面单独展开，避免长梁拉伸图案。 |
+| vermilion.webp | [Imperial Vermilion Lacquered Palace Pillar Wood](https://livepbr.com/textures/imperial-vermilion-lacquered-pillar-wood/) | 将朱漆色与木纹的明暗分开调整，沿柱身纵向铺设。 |
+
+两张 WebP 的 RGB 来自原色、环境遮蔽和高度，Alpha 保存线性粗糙度。游戏与 Blender 均按不透明材质读取。重制时将两个页面的 1K PBR ZIP 分别另存为 `xuanzi.zip` 和 `vermilion.zip`，置于 `SEA_WORK` 指定的工作目录。项目根目录执行 `node tools/temple-finish.cjs`，脚本先核验原包 SHA-256，可加参数 `xuanzi` 或 `vermilion` 单独处理一项。游戏运行和日常构建不依赖原包。
+
+## 龙门赤龙
+
+龙鳞采用 LivePBR [Crimson Volcanic Fire Dragon Scales](https://livepbr.com/textures/crimson-volcanic-fire-dragon-scales/)，按 [CC0 1.0](https://livepbr.com/license/) 发布。将 1K 原包存为 SEA_WORK 下的 `shrine-scaled.zip`，用 `node tools/firedrake.cjs` 核对源包并生成 768 像素的 `dawnscale.webp`。RG 保存线性法线 XY，B 来自原色红通道，Alpha 保存高度。保留龙身原有设色，仅在鳞片上叠加细节。
+
 
 # 旅人与剑修动捕
 
@@ -113,22 +156,33 @@ assets/stone 已含构建与运行需要的所有贴图。若要从扫描原图�
 |---|---|---|
 | [Male 1](https://accad.osu.edu/sites/accad.osu.edu/files/Male1_bvh.zip) | Male1_B3_Walk.bvh，约 31 至 132 帧，取三次右脚着地周期 | 步行 |
 | Male 1 | Male1_C03_Run.bvh，第 8.4 至 27.7 帧插值 | 奔跑 |
+| Male 1 | Male1_A2_Sway.bvh，第 14 至 134 帧，每 4 帧采样一次 | 站立重心换脚和御剑时躯干平衡 |
 | [Male 2](https://accad.osu.edu/sites/accad.osu.edu/files/Male2_bvh.zip) | Male2_E2_JabRight.bvh，第 18 至 43 帧 | 快速出手和回收 |
 | Male 2 | Male2_E4_CrossRight.bvh，第 11 至 44 帧 | 近战一式转髋、转肩和重心前移 |
 | Male 2 | Male2_E20_DodgeRight.bvh，第 14 至 54 帧 | 闪避压肩与回正，向左时镜像 |
 | Male 2 | Male2_E17_BlockMiddleHigh.bvh，第 9 至 28 帧 | 格挡抬臂与重心后移 |
+| Male 2 | Male2_C19_RunToJumpToWalk.bvh，第 10 至 46 帧 | 起跳、提膝、展臂、落地收势 |
+| Male 2 | Male2_D1_StandToReady.bvh，第 8 至 42 帧，每 2 帧采样一次 | 登剑过渡时肩、肘、腕的发力节奏 |
+| Male 2 | Male2_E8_UppercutRight.bvh，第 7 至 40 帧 | 近战二式的屈髋、蹬地与转肩 |
+| Male 2 | Male2_E12_BackfistRight.bvh，第 17 至 46 帧 | 近战三式的反身与随挥 |
 
-游戏内嵌 `takes.json`。移动周期保留演员骨盆、脊柱、头颈、肩臂、手腕、足踝的运动，去除水平根位移，并按游戏地面、靴底和腿长重新解算落足。战斗截取第二位演员的徒手武术动作，叠加在原有剑招和施法动画上，使发力、命中和收招跟随技能时间。御剑、游泳、手指结印、披帛及发束仍由游戏实时驱动。
+游戏内嵌 `takes.json`。移动周期保留演员骨盆、脊柱、头颈、肩臂、手腕、足踝的运动，去除水平根位移，并按游戏地面、靴底和腿长重新解算落足。战斗截取第二位演员的徒手武术动作，叠加在原有剑招和施法动画上，使发力、命中和收招跟随技能时间。剑刃轨迹、御剑姿态、灵气悬停、游泳、手指结印、披帛及发束由游戏实时驱动。起跳与落地按垂直速度重新定时，支持不同起落高度。
 
 ## 重新生成动作
 
-安装项目依赖后，从上表官网下载两份 ZIP，将六个 BVH 文件解压至同一目录。在项目根目录执行以下命令，参数为 BVH 所在目录。
+安装项目依赖后，从上表官网下载两份 ZIP，将表中 11 个 BVH 文件解压至同一目录。在项目根目录执行以下命令，参数为 BVH 所在目录。
 
 ```powershell
-node assets/motion/retarget.mjs "D:\Motion\ACCAD"
+node assets/motion/retarget.mjs "./ACCAD"
+node qa/motion-dynamics.cjs
+node qa/capture17.cjs
 ```
 
 转换脚本使用 Three.js 的 BVHLoader 求出世界关节位置，校正前向、标定骨长并重采样。改编后的距离与角度用万分之一米和万分之一弧度量化。游戏运行和离线版均无须下载源 ZIP。
+
+本版 `takes.json` 共 33,538 字节。使用上表文件连续两次转换获得相同的 SHA-256 值 `0537F75BE55724DEA22BCD9D644FBF6090344DC82E6C15C3157014004E008EB8`。
+
+`qa/capture17.cjs` 在与游戏相同骨长的独立骨架上检查转身、跑跳、灵气、御剑接地和近战。脚滑测量只计脚尖或脚跟连续两次采样距平地不超过 2 毫米的时段，抵消角色位移后计算平均水平漂移。该指标不反映渲染帧率，长袖、发束和衣摆仍需看实际游戏画面。
 
 下载时记录的 SHA-256 校验值如下。
 
